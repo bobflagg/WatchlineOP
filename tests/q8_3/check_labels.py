@@ -12,6 +12,7 @@ Run: uv run python tests/q8_3/check_labels.py
 
 import os
 import sys
+import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -20,6 +21,11 @@ sys.path.insert(0, str(HERE.parent))
 from bor_support import check, connect, finish, load_fixtures  # noqa: E402
 
 ADDRESS_PARTS = ("business_house", "business_street", "business_apartment", "business_city", "business_state", "business_zip")
+
+
+def digest(name: str) -> str:
+    """First 16 hex characters of the SHA-256 of a name: fixtures hold this, never the name."""
+    return hashlib.sha256(name.encode()).hexdigest()[:16]
 
 
 def address(c: dict) -> str | None:
@@ -58,9 +64,9 @@ def main() -> int:
           (t["landlords"], t["with_address"], Counter(t["anchors"])), f"{len(members)}")
     for f in fx["landlords"]:
         n = f["nodeId"]
-        check(f"fixture node {n} matches the release", names[n] == f["name"] and sorted(addresses[n]) == f["businessAddresses"])
+        check(f"fixture node {n} matches the release", digest(names[n]) == f["nameDigest"] and sorted(addresses[n]) == f["businessAddresses"])
     for f in fx["anchors"]:
-        check(f"fixture {f['groupId']} anchor matches the release", groups[(f["layer"], f["groupId"])] == f["anchor"] and names[f["anchor"]] == f["name"])
+        check(f"fixture {f['groupId']} anchor matches the release", groups[(f["layer"], f["groupId"])] == f["anchor"] and digest(names[f["anchor"]]) == f["nameDigest"])
 
     with driver, driver.session(database=os.environ["NEO4J_DATABASE"], default_access_mode="READ") as s:
         g = {r["n"]: (r["name"], r["addr"]) for r in s.run("MATCH (a:Landlord) RETURN a.nodeId AS n, a.name AS name, a.businessAddresses AS addr")}
@@ -73,7 +79,7 @@ def main() -> int:
         check("graph: every group is anchored by the landlord the release names", ga == groups, f"{len(ga)} in graph vs {len(groups)}")
         for f in fx["anchors"]:
             rec = s.run(open(HERE.parent / ("q8_1" if f["layer"] == "operational_network" else "q9_1") / "lookup_anchor.cypher").read(), groupId=f["groupId"]).single()
-            check(f"graph: lookup of {f['groupId']} gives anchor {f['anchor']} {f['name']}", rec and rec["nodeId"] == f["anchor"] and rec["name"] == f["name"], f"graph has {dict(rec) if rec else None}")
+            check(f"graph: lookup of {f['groupId']} gives anchor {f['anchor']}", rec and rec["nodeId"] == f["anchor"] and digest(rec["name"]) == f["nameDigest"], f"graph has node {rec and rec['nodeId']}")
     pg.close()
     return finish()
 

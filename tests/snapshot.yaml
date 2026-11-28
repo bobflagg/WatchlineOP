@@ -1,0 +1,44 @@
+# The source snapshot the test fixtures were derived from (scripts/snapshot_identity.py). scripts/run_tests.py compares it with the live
+# database and the pinned BOR release before running checks. After the database or release changes: re-derive the fixtures, then run
+# `make snapshot` to record the new identity.
+bor:
+  release: v0.3.0
+  run_id: 2026-10-30-d416292c
+  snapshot_id: watchline-2026-10-30
+  schema_version: 0.3.0
+  sha256: 21677ec3e3020a4dda2f4999b2b45173b99586c456d75db6a6834423aa62b42e
+tables:
+  pluto_latest:
+    rows: 858312
+    fingerprint: '494683480619879507696028'
+  hpd_registrations:
+    rows: 187127
+    fingerprint: '107864843279151146445978'
+  hpd_contacts:
+    rows: 744753
+    fingerprint: '429226194604228203914564'
+  hpd_violations:
+    rows: 11474587
+    fingerprint: null
+  hpd_complaints_and_problems:
+    rows: 16523287
+    fingerprint: null
+  hpd_litigations:
+    rows: 242293
+    fingerprint: '139809388949285705450868'
+  dos_active_corporations:
+    rows: 4288123
+    fingerprint: null
+  real_property_master:
+    rows: 17143212
+    fingerprint: null
+  real_property_parties:
+    rows: 46772868
+    fingerprint: null
+  real_property_legals:
+    rows: 22833692
+    fingerprint: null
+database: watchline
+data_through:
+  real_property_master.recordedfiled: '2026-10-30'
+  hpd_registrations.lastregistrationdate: '2026-10-30'

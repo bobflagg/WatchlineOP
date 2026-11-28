@@ -8,6 +8,10 @@ Usage: uv run python scripts/run_tests.py [-j N] [-k PATTERN] [--slowest N] [--t
   -k PATTERN   run only checks whose path contains PATTERN (for example q17 or q9_), repeatable
   --timeout S  kill a check after S seconds and count it as a failure (default TEST_TIMEOUT or 1800)
   --failed     rerun only the checks that failed last time (read from .test-last-failed)
+  --no-gate    skip the snapshot gate (also SKIP_SNAPSHOT_GATE=1)
+
+Snapshot gate: before any check runs, the live database and pinned BOR release are compared with tests/snapshot.yaml (the snapshot the
+fixtures were derived from). A difference stops the run with one message, because the fixtures are stale; re-derive them, then `make snapshot`.
 """
 
 import argparse
@@ -20,6 +24,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FAILED = ROOT / ".test-last-failed"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def snapshot_gate() -> bool:
+    """True when the live database and BOR pin are the snapshot the fixtures were derived from (prints why not)."""
+    import yaml
+    from snapshot_identity import SNAPSHOT_FILE, differences, live_identity
+
+    if not SNAPSHOT_FILE.exists():
+        print("snapshot gate: tests/snapshot.yaml is missing. Run `make snapshot` once the fixtures match the database (or --no-gate).")
+        return False
+    diffs = differences(yaml.safe_load(SNAPSHOT_FILE.read_text()), live_identity())
+    if diffs:
+        print("snapshot gate: the fixtures were derived from a different snapshot than the one now in use, so many checks would fail as stale.")
+        print("\n".join(f"  {d}" for d in diffs))
+        print("Re-derive the fixtures, then run `make snapshot`. To run anyway: --no-gate or SKIP_SNAPSHOT_GATE=1.")
+        return False
+    return True
 
 
 def run(path: Path, timeout: float | None = None) -> tuple[Path, int, float, str]:
@@ -38,8 +60,11 @@ def main() -> int:
     ap.add_argument("-k", action="append", default=[])
     ap.add_argument("--timeout", type=float, default=float(os.environ.get("TEST_TIMEOUT", "1800")), help="seconds per check (default 1800)")
     ap.add_argument("--failed", action="store_true")
+    ap.add_argument("--no-gate", action="store_true", help="skip the snapshot gate")
     ap.add_argument("--slowest", type=int, default=8)
     a = ap.parse_args()
+    if not (a.no_gate or os.environ.get("SKIP_SNAPSHOT_GATE")) and not snapshot_gate():
+        return 2
     files = sorted(ROOT.glob("tests/q*_*/check_*.py"))
     if a.failed and FAILED.exists():
         keep = set(FAILED.read_text().split())

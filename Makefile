@@ -19,7 +19,7 @@ endef
 
 .PHONY: test-serial shapes oops help setup dirs versions check-env \
         vocab profiles taxonomy thesaurus ontology \
-        load test graph rebuild rebuild-all clean
+        load test snapshot snapshot-check graph rebuild rebuild-all clean
 
 help: ## Show this help
 	@awk 'BEGIN{FS=":.*## "} /^[a-zA-Z_-]+:.*## /{printf "  %-12s %s\n",$$1,$$2}' $(MAKEFILE_LIST)
@@ -88,6 +88,12 @@ load: check-env ## Load Lot, Building and HAS_BUILDING, then Registration, HAS_R
 
 test: check-env ## Run every sub-question check in parallel (JOBS=4); K=q17 selects, FAILED=1 reruns the last failures; all must pass
 	uv run python scripts/run_tests.py -j $${JOBS:-4} $(if $(K),-k $(K)) $(if $(FAILED),--failed)
+
+snapshot: check-env ## Record the current database and BOR pin as the snapshot the fixtures were derived from (run after re-deriving fixtures)
+	uv run python scripts/snapshot_identity.py --write
+
+snapshot-check: check-env ## Compare the live database and BOR pin with tests/snapshot.yaml
+	uv run python scripts/snapshot_identity.py
 
 test-serial: check-env ## Run every sub-question check one after the other (the old behaviour)
 	@for f in tests/q*_*/check_*.py; do echo "== $$f"; uv run python $$f || exit 1; done
