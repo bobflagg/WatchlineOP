@@ -1,5 +1,5 @@
-# Q3.2 expected grantees per Deed. verified against the frozen baseline recorded in data/README.md (2026-11-16).
-# Checked read-only 2026-11-12. check_grantees.py re-derives each from the source, so a stale fixture fails.
+# Q3.2 expected grantees per Deed. Verified against the `watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28.
+# check_grantees.py re-derives each from the source, so a stale fixture fails.
 # grantees: [name, mailingAddress, addressLine2, zip] as recorded; null = absent. Compared as a set.
 # Person names are not repeated: a person named in a source row is given as "<person>".
 deeds:
@@ -21,4 +21,4 @@ deeds:
   - {documentId: "2005060101516001", note: "a grantee row with no name (a person's name sits in the address field): the name is absent", blank_names: 1}
   - {documentId: "BK_6630000600361", note: "a named grantee with no address: the address is absent", blank_addresses: 1}
 absent_deeds: ["2005072601564001"]   # DEED COR: not a deed here, so not in the graph
-totals: {grantees: 1520638, named: 1520456, with_addr: 943047, deeds: 1003893}   # queried 2026-11-12; deeds = deeds that have at least one grantee (38 of 1,003,931 have none)
+totals: {grantees: 1491769, named: 1491591, with_addr: 925944, deeds: 984246}   # re-derived 2026-11-28; deeds = deeds that have at least one grantee (42 of 984,288 have none)

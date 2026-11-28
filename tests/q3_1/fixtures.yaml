@@ -1,5 +1,5 @@
-# Q3.1 expected deeds per Lot. verified against the frozen baseline recorded in data/README.md (2026-11-16).
-# Checked read-only 2026-11-12. check_deeds.py re-derives each from the source, so a stale fixture fails.
+# Q3.1 expected deeds per Lot. Verified against the `watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28.
+# check_deeds.py re-derives each from the source, so a stale fixture fails.
 # latest = the deeds that tie on the newest recordedDate, as {documentId: [docType, docDate, recordedDate, amount, otherLots]}.
 # deed_count = how many deeds the lot has in all.
 lots:
@@ -15,7 +15,7 @@ lots:
     latest: {"2018092900072001": ["DEED", "2018-09-26", "2018-10-18", 4000000, 0]}
   - bbl: "3008150031"
     note: "its newest document is a DEED COR (index correction), which is not a deed here; the latest deed is 1982"
-    latest: {"FT_3250000923125": ["DEED", "1982-08-17", "1982-08-18", 0, 1477]}
+    latest: {"FT_3250000923125": ["DEED", "1982-08-17", "1982-08-18", 0, 1432]}
     excludes: ["2005072601564001"]
   - bbl: "3008000019"
     note: "the latest deed is a life estate deed (a variant type)"
@@ -29,4 +29,4 @@ lots:
     deed_count: 1
     latest_recorded: "2024-10-01"
 absent_lots: ["3008260011"]   # out of scope (712 54 Street, 1 unit, unregistered); the source holds 13 deeds for it, none is loaded
-totals: {deeds: 1003931, pairs: 1080721, with_docdate: 947002, lots: 195377, tied: 6178}   # queried 2026-11-12; lots = lots with at least one deed, tied = lots whose newest recorded date has 2+ deeds
+totals: {deeds: 984288, pairs: 1057429, with_docdate: 928988, lots: 190790, tied: 6006}   # re-derived 2026-11-28; lots = lots with at least one deed, tied = lots whose newest recorded date has 2+ deeds
