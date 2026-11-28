@@ -1,4 +1,4 @@
-# Q11.2 fixtures. hpd_contacts (frozen baseline, data/README.md). check_roles.py re-derives each from the source. Names are entities, never people.
+# Q11.2 fixtures. hpd_contacts (`watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28). check_roles.py re-derives each from the source. Names are entities, never people.
 type_map:   # answer contract: contactType -> affiliation type (vocabulary scheme affiliation-types). Never changes a recorded role.
   CorporateOwner: ownership
   IndividualOwner: ownership

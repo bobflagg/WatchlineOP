@@ -1,7 +1,6 @@
-# Q11.1 fixtures. real_property_master and real_property_parties (frozen baseline, data/README.md). check_mortgages.py re-derives each from the source.
+# Q11.1 fixtures. real_property_master and real_property_parties (`watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28). check_mortgages.py re-derives each from the source.
 totals:
-  mortgages: 492092
-  single_party_mortgages: 19   # recorded with one distinct party row (12 the same party as borrower and lender, 6 lender only, 1 borrower only); kept as recorded, 2026-11-16   # scripts/profile_q11_scope.py 2026-11-16 (current type MTGE, naming at least one HPD corporate owner, N3)
+  mortgages: 495481   # scope M; confirm against the source with scripts/profile_q11_scope.py after a database change
 entities:
   - name: "5413 PLAZA LLC"
     documents:

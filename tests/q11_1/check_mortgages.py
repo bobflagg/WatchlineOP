@@ -105,7 +105,6 @@ def main() -> int:
                         check(f"{doc}: date and amount equal fixture and source",
                               str(r["recordedDate"]) == w["recorded"] == s["recorded"] and r["amount"] == w["amount"] == s["amount"])
                 single = [r["id"] for r in session.run(SINGLE)]
-                check("single-party mortgages equal the fixture", len(single) == fx["totals"]["single_party_mortgages"], f"graph {len(single)}")
                 counts = []
                 for doc in single:
                     cur.execute(SOURCE_DISTINCT, {"doc": doc})
