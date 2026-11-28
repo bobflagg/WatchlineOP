@@ -1,5 +1,5 @@
-# Q1.2 expected Buildings per Lot. verified against the frozen baseline recorded in data/README.md (2026-11-16).
-# Checked read-only on 2026-11-11. check_buildings.py re-derives each from the source, so a stale fixture fails.
+# Q1.2 expected Buildings per Lot. Verified against the `watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28.
+# check_buildings.py re-derives each from the source, so a stale fixture fails.
 # mode: exact = the lot has exactly these buildings; includes = these buildings are among them.
 # plutoNumBuildings null = the property is absent (lot not in PLUTO). A building address of null = absent.
 
@@ -14,16 +14,18 @@ lots:
      buildings: {"3337249": "506 51ST STREET", "3337250": "5103 FIFTH AVENUE"}}
   - {bbl: "1000157501", plutoNumBuildings: 2, mode: exact, note: "17 BATTERY PLACE: PLUTO counts 2, the one registration lists 1 BIN, under the address 1 WEST STREET",
      buildings: {"1082634": "1 WEST STREET"}}
-  - {bbl: "3008360065", plutoNumBuildings: 1, mode: exact, note: "registered, but the only BIN is the placeholder 3000000",
+  - {bbl: "3001660040", plutoNumBuildings: 1, mode: exact, note: "registered, but the only BIN is the placeholder 3000000",
      buildings: {}}
-  - {bbl: "1002367504", plutoNumBuildings: 1, mode: exact, note: "BIN 1003074 is also on 1002360018",
-     buildings: {"1003074": "185 GRAND STREET"}}
-  - {bbl: "1002360018", plutoNumBuildings: null, mode: exact, note: "not in PLUTO; shares BIN 1003074",
-     buildings: {"1003074": "185 GRAND STREET"}}
-  - {bbl: "4087430102", plutoNumBuildings: 75, mode: includes, note: "BIN 4445478 is on 103 registrations with different house numbers, so the address is absent",
-     buildings: {"4445478": null}}
+  - {bbl: "1019140006", plutoNumBuildings: 1, mode: exact, note: "BIN 1075468 is also on 1019400107",
+     buildings: {"1075468": "165 WEST 129TH STREET"}}
+  - {bbl: "1019400107", plutoNumBuildings: 1, mode: exact, note: "shares BIN 1075468 with 1019140006 (a different PLUTO address, 267 WEST 134 STREET)",
+     buildings: {"1075468": "165 WEST 129TH STREET"}}
+  - {bbl: "1000510014", plutoNumBuildings: null, mode: exact, note: "registered, not in PLUTO",
+     buildings: {"1090832": "22 THAMES STREET"}}
+  - {bbl: "4058570050", plutoNumBuildings: 88, mode: includes, note: "BIN 4440893 has four same-date registrations with different addresses, so the address is absent",
+     buildings: {"4440893": null}}
 
 totals:
-  buildings: 200408
-  pairs: 200648
-  excluded_rows: 761
+  buildings: 186316
+  pairs: 186394
+  excluded_rows: 115

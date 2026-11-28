@@ -6,6 +6,7 @@ the log is short. A timing table lists the slowest checks. Any nonzero exit, err
 Usage: uv run python scripts/run_tests.py [-j N] [-k PATTERN] [--slowest N] [--timings FILE]
   -j N         workers (default JOBS env, else 4; 1 = serial)
   -k PATTERN   run only checks whose path contains PATTERN (for example q17 or q9_), repeatable
+  --timeout S  kill a check after S seconds and count it as a failure (default TEST_TIMEOUT or 1800)
   --failed     rerun only the checks that failed last time (read from .test-last-failed)
 """
 
@@ -21,9 +22,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FAILED = ROOT / ".test-last-failed"
 
 
-def run(path: Path) -> tuple[Path, int, float, str]:
+def run(path: Path, timeout: float | None = None) -> tuple[Path, int, float, str]:
     t = time.monotonic()
-    p = subprocess.run([sys.executable, str(path)], cwd=ROOT, capture_output=True, text=True)
+    try:
+        p = subprocess.run([sys.executable, str(path)], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        out = (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        return path, 124, time.monotonic() - t, f"{out}\nTIMEOUT: killed after {timeout:.0f}s (set --timeout or TEST_TIMEOUT)"
     return path, p.returncode, time.monotonic() - t, p.stdout + p.stderr
 
 
@@ -31,6 +36,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-j", type=int, default=int(os.environ.get("JOBS", "4")))
     ap.add_argument("-k", action="append", default=[])
+    ap.add_argument("--timeout", type=float, default=float(os.environ.get("TEST_TIMEOUT", "1800")), help="seconds per check (default 1800)")
     ap.add_argument("--failed", action="store_true")
     ap.add_argument("--slowest", type=int, default=8)
     a = ap.parse_args()
@@ -46,7 +52,7 @@ def main() -> int:
     t0 = time.monotonic()
     done: list[tuple[Path, int, float, str]] = []
     with ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
-        for fut in as_completed([ex.submit(run, f) for f in files]):
+        for fut in as_completed([ex.submit(run, f, a.timeout) for f in files]):
             r = fut.result()
             done.append(r)
             print(f"[{len(done):>3}/{len(files)} {time.monotonic() - t0:5.0f}s] {'ok  ' if r[1] == 0 else 'FAIL'} {r[2]:6.1f}s  {r[0].relative_to(ROOT)}", flush=True)

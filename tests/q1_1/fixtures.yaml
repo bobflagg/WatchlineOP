@@ -1,17 +1,16 @@
-# Q1.1 expected Lot nodes. verified against the frozen baseline recorded in data/README.md (2026-11-16).
-# Values checked read-only against pluto_latest (26v1) and hpd_registrations (2026-05-29) on 2026-11-11.
+# Q1.1 expected Lot nodes. Verified against the `watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28.
 # check_lots.py re-derives each one from the source, so a stale fixture fails.
 
 in_graph:
   - {bbl: "3008210012", address: "224 54 STREET", hpdRegistered: true,  note: "anchor D, three buildings on one lot"}
   - {bbl: "3008260002", address: "5413 7 AVENUE", hpdRegistered: true,  note: "anchor A"}
   - {bbl: "3008970014", address: "259 22 STREET", hpdRegistered: false, note: "anchor F, 40 units, no HPD registration"}
-  - {bbl: "1005560059", address: "76 THIRD AVENUE", hpdRegistered: true, note: "registered, not in PLUTO; address from the most recent of two same-date registrations"}
+  - {bbl: "1000510014", address: "22 THAMES STREET", hpdRegistered: true, note: "registered, not in PLUTO; address from its one registration"}
 
 not_in_graph:
   - {bbl: "3008260011", note: "712 54 STREET, 1 unit, not registered: a lot, but outside the rental scope"}
 
 totals:
-  registered_bbl: 181863
-  unregistered_3plus: 32936
-  total_lots: 214799
+  registered_bbl: 176715
+  unregistered_3plus: 33196
+  total_lots: 209911

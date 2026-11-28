@@ -16,10 +16,16 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from neo4j import Query
+from neo4j.exceptions import ClientError
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from bor_support import check, connect, finish, load_fixtures  # noqa: E402
 from q19_support import NET, Pair  # noqa: E402
+
+
+QUERY_TIMEOUT = 120  # seconds per path query
 
 
 def main() -> int:
@@ -52,7 +58,11 @@ def main() -> int:
             if f["connected"]:
                 check(f"{f['id']}: fixture steps match release", steps == f["steps"], f"release says {steps}")
                 check(f"{f['id']}: fixture split matches release", split == f["split"], f"release says {split}")
-            rec = session.run(lookup, a=a, b=b).single()
+            try:
+                rec = session.run(Query(lookup, timeout=QUERY_TIMEOUT), a=a, b=b).single()
+            except ClientError as e:  # transaction timeout or other server error: a failure, not a hang
+                check(f"{f['id']}: graph path query finished within {QUERY_TIMEOUT}s", False, str(e)[:120])
+                continue
             check(f"{f['id']}: graph has a path exactly when the release does", (rec is not None) == f["connected"])
             if rec is not None and f["connected"]:
                 check(f"{f['id']}: graph steps match", rec["steps"] == f["steps"], f"{rec['steps']}")
