@@ -1,6 +1,6 @@
 """Check the Operational Network address masks (Q6.2) against the pinned BOR release and the frozen source. Read-only everywhere.
 
-1. The release facts (73 masks, one method, one normalizer, one threshold, degrees above the threshold) match the fixture.
+1. The release facts (the fixture's mask count, one method, one normalizer, one threshold, degrees above the threshold) match the fixture.
 2. Each fixture is re-derived from the release (id and degree) and from the source with tests/q6_2/expected.sql.
 3. Each fixture is looked up in the graph with tests/q6_2/lookup.cypher; the graph's masks equal the release's.
 Any failure or error is a failure. Run: uv run python tests/q6_2/check_masked.py
@@ -25,7 +25,7 @@ def main() -> int:
     ids = {r["address_id"] for r in rel.values()}
     degrees = [int(r["degree"]) for r in rel.values()]
     nodes = sum(1 for _ in release.rows("masked_address_nodes"))
-    check("release: 73 masked addresses with distinct texts", len(rel) == t["masked_addresses"] and len(ids) == len(rel), f"{len(rel)}")
+    check("release: masked addresses with distinct texts match fixture", len(rel) == t["masked_addresses"] and len(ids) == len(rel), f"{len(rel)}")
     check("release: one method, normalizer, threshold, unit, decision",
           {r["method"] for r in rel.values()} == {t["method"]} and {r["normalizer_version"] for r in rel.values()} == {t["normalizer_version"]}
           and {int(r["threshold"]) for r in rel.values()} == {t["threshold"]} and {r["degree_unit"] for r in rel.values()} == {t["degree_unit"]}

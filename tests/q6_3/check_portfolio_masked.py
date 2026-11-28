@@ -2,7 +2,7 @@
 
 The release records this mask on identities (rule splink_address_evidence_mask, detail addr_degree), never on addresses. The address of each
 masked identity is its own business address in identity_names (house, street and apartment, blanks left out, single spaces).
-1. Release: 5298 events, all identity events of the base Splink stage with only addr_degree; they derive 579 texts, each with one degree.
+1. Release: the fixture's number of events, all identity events of the base Splink stage with only addr_degree; they derive the fixture's number of texts, each with one degree.
 2. Each fixture is re-derived from the release; the HPD contacts and ZIPs of each are counted from the source with expected.sql.
 3. Each fixture is looked up in the graph with lookup.cypher; the graph's masks equal the derived ones.
 Any failure or error is a failure. Run: uv run python tests/q6_3/check_portfolio_masked.py
@@ -40,7 +40,7 @@ def main() -> int:
         a = text[e["subject_id"]]
         degrees.setdefault(a, set()).add(int(json.loads(e["detail"])["addr_degree"]))
         counts[a] += 1
-    check("derived: 579 texts, one degree each, all above the threshold, spanning the fixture range",
+    check("derived: texts, one degree each, all above the threshold, spanning the fixture range",
           len(degrees) == t["addresses"] and all(len(v) == 1 for v in degrees.values())
           and min(min(v) for v in degrees.values()) == t["degree_min"] and max(max(v) for v in degrees.values()) == t["degree_max"]
           and t["degree_min"] > t["threshold"], f"{len(degrees)}")
