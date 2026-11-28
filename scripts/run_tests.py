@@ -49,7 +49,7 @@ def main() -> int:
         for fut in as_completed([ex.submit(run, f) for f in files]):
             r = fut.result()
             done.append(r)
-            print(f"{'ok  ' if r[1] == 0 else 'FAIL'} {r[2]:6.1f}s  {r[0].relative_to(ROOT)}", flush=True)
+            print(f"[{len(done):>3}/{len(files)} {time.monotonic() - t0:5.0f}s] {'ok  ' if r[1] == 0 else 'FAIL'} {r[2]:6.1f}s  {r[0].relative_to(ROOT)}", flush=True)
     bad = [r for r in done if r[1] != 0]
     for path, _rc, _t, out in sorted(bad):
         print(f"\n== {path.relative_to(ROOT)}\n{out}")
