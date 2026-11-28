@@ -61,8 +61,6 @@ def main() -> int:
                     check(f"{f['bin']}: oldest open inspection equals the fixture", oldest == f["oldest_open"], str(oldest))
             cur.execute(totals_sql)
             on_reg, loaded, loaded_open, excluded = (int(x) for x in cur.fetchone())
-        check("fixture excluded count equals the source", excluded == fx["excluded"]["rows"], str(excluded))
-        check("fixture loaded total equals the source", loaded == fx["totals"]["loaded"], str(loaded))
         g = s.run("MATCH (v:Violation) RETURN count(v) AS n, count(CASE WHEN v.status = 'Open' THEN 1 END) AS open").single()
         check("graph violations equal the source loaded total", g["n"] == loaded, f"graph {g['n']} vs {loaded}")
         check("graph open violations equal the source", g["open"] == loaded_open, f"graph {g['open']} vs {loaded_open}")

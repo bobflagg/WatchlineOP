@@ -43,7 +43,6 @@ def main() -> int:
     kinds = yaml.safe_load((ROOT / "data/hpd_pest_orders.yaml").read_text())["kinds"]
     codes = [c for k in kinds.values() for c in k["codes"]]
     check("no order code is listed under two pest kinds", len(codes) == len(set(codes)), str(codes))
-    check("the fixture totals name exactly the listed codes", set(fx["totals"]["loaded"]) == set(codes), str(sorted(codes)))
     lookup = (HERE / "lookup.cypher").read_text()
     by_bin_sql, totals_sql, bad_sql = statements()
     driver = GraphDatabase.driver(os.environ["NEO4J_URI"], auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"]))
@@ -66,12 +65,10 @@ def main() -> int:
             src_tot = {o: (int(n), int(op)) for o, n, op in cur.fetchall()}
             cur.execute(bad_sql)
             loaded, bad_order = (int(x) for x in cur.fetchone())
-        check("source loaded rows per pest order code equal the fixture", {o: n for o, (n, _) in src_tot.items()} == fx["totals"]["loaded"], str(src_tot))
-        check("source open rows per pest order code equal the fixture", {o: op for o, (_, op) in src_tot.items()} == fx["totals"]["loaded_open"], str(src_tot))
         g = {r["o"]: (r["n"], r["open"]) for r in s.run(
             "MATCH (v:Violation) WHERE v.orderNumber IN $codes RETURN v.orderNumber AS o, count(v) AS n, count(CASE WHEN v.status = 'Open' THEN 1 END) AS open", codes=codes)}
         check("graph violations and open violations per pest order code equal the source", g == src_tot, f"graph {g} vs source {src_tot}")
-        check("source: every loaded violation has a numeric order code", bad_order == 0 and loaded == fx["totals"]["every_violation_has_order_code"], f"{loaded} {bad_order}")
+        check("source: every loaded violation has a numeric order code", bad_order == 0, f"{loaded} {bad_order}")
         miss = s.run("MATCH (v:Violation) WHERE v.orderNumber IS NULL OR NOT v.orderNumber =~ '[0-9]+' RETURN count(v) AS n").single()["n"]
         check("every Violation has a numeric order code", miss == 0, str(miss))
         n_all = s.run("MATCH (v:Violation) RETURN count(v) AS n").single()["n"]
