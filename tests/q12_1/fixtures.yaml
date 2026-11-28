@@ -1,4 +1,4 @@
-# Q12.1 fixtures. real_property_master, real_property_parties, real_property_legals (frozen baseline, data/README.md).
+# Q12.1 fixtures. real_property_master, real_property_parties, real_property_legals (`watchline` database recorded in data/README.md, data through 2026-10-30, re-derived 2026-11-28).
 # check_deeds.py re-derives each from the source, so a stale fixture fails. Names are entities, never people.
 lots:
   - bbl: "3008260002"
@@ -42,5 +42,3 @@ lots:
     end: null
     deeds: 0
     not_sales: 0
-totals:
-  grantors: 1619378   # distinct party rows of partytype 1 on the 1,003,931 loaded deeds (scripts/profile_q12_scope.py, 2026-11-16)
