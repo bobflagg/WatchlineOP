@@ -1,6 +1,6 @@
 // Q10.2: link kinds that explain each lot in one layer and not the other, for this lot's network and portfolio.
 // A kind is relationship type:stage. network_only lots: links carrying the network id and no portfolio id, at landlords covering the lot.
-// portfolio_only lots: links carrying the portfolio id and no network id. links counts distinct links. Run 2026-05-29-869bd299.
+// portfolio_only lots: links carrying the portfolio id and no network id. links counts distinct links. Run 2026-10-30-d416292c.
 MATCH (l:Lot {bbl: $bbl})
 OPTIONAL MATCH (l)-[:IN_PORTFOLIO]->(p:OwnerPortfolio)
 OPTIONAL MATCH (l)-[:IN_NETWORK]->(n:OperationalNetwork)

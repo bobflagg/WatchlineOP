@@ -1,5 +1,5 @@
 // Q10.1: the lot's Operational Network and Owner Portfolio, and the lots in one layer and not the other.
-// Counting unit: rental lots in the graph. Layers are never mixed. Ids are run-local (BOR run 2026-05-29-869bd299).
+// Counting unit: rental lots in the graph. Layers are never mixed. Ids are run-local (BOR run 2026-10-30-d416292c).
 // A null id means the lot is in no group of that layer (Q8.4 and Q9.5 give the reasons). Both groupings are derived, not legal ownership.
 MATCH (l:Lot {bbl: $bbl})
 OPTIONAL MATCH (l)-[:IN_PORTFOLIO]->(p:OwnerPortfolio)

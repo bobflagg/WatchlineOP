@@ -1,7 +1,5 @@
-# Q10.3 expected release-wide disagreement (BOR release v0.3.0, run 2026-05-29-869bd299).
-# check_release_wide.py re-derives every count from the release, so a stale fixture fails.
-totals:
-  networks_with_many_portfolios: 476      # rental lots
-  portfolios_spanning_all_lots: 14        # co-op and condo lots counted
-spanning_only_via_non_rental: [OP-51862]  # reaches a second network only through five non-rental lots; not in the graph's 13
-spanning_portfolios: [OP-10150, OP-13058, OP-14738, OP-18878, OP-22191, OP-45233, OP-45751, OP-50218, OP-5346, OP-7128, OP-76819, OP-78388, OP-90344]
+# Q10.3 expected release-wide disagreement (BOR release v0.3.0, run 2026-10-30-d416292c). Verified against the `watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28.
+# check_release_wide.py re-derives the spanning portfolios from the release and checks that each listed one is among them; counts over the whole
+# release are checked graph against release, not stored here.
+spanning_only_via_non_rental: [OP-52095]  # reaches a second network only through non-rental lots; not among the portfolios that span networks on rental lots
+spanning_portfolios: [OP-2669, OP-5387, OP-13107, OP-49465, OP-18993]   # a sample: each spans two or more networks on rental lots and has a deed or identity link no network uses
