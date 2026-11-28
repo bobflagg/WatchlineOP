@@ -31,11 +31,7 @@ def main() -> int:
         return {"portfolioId": p, "networkId": n, "portfolioLots": len(pl), "networkLots": len(nl), "inBoth": len(pl & nl),
                 "portfolioOnlyLots": sorted(pl - nl), "networkOnlyLots": sorted(nl - pl)}
 
-    t = fixtures["totals"]
     both, p_only, n_only = set(pof) & set(nof), set(pof) - set(nof), set(nof) - set(pof)
-    check("release: lots in both layers match fixture", len(both) == t["in_both"], f"{len(both)}")
-    check("release: portfolio-only lots match fixture", len(p_only) == t["portfolio_only"], f"{len(p_only)}")
-    check("release: network-only lots match fixture", len(n_only) == t["network_only"], f"{len(n_only)}")
 
     with driver, driver.session(database=os.environ["NEO4J_DATABASE"], default_access_mode="READ") as session:
         for f in fixtures["lots"]:

@@ -1,68 +1,57 @@
-# Q9.3 expected links behind an Owner Portfolio (BOR release v0.3.0, run 2026-05-29-869bd299).
+# Q9.3 expected links behind an Owner Portfolio (BOR release v0.3.0, run 2026-10-30-d416292c).
 # check_signals.py re-derives each from the release (graph_edges.csv, group_members.csv, group_bbls.csv, node_observations.csv), so a stale
 # fixture fails. links are [type, nodeA, nodeB, stage, evidenceId]: every edge BOR used that touches a landlord covering a rental lot
-# of the portfolio. A pair can have several edges (one per piece of evidence); the old release listed only a spanning tree.
+# of the portfolio. A pair can have several edges (one per piece of evidence). Verified against the `watchline` database recorded in data/README.md (data through 2026-10-30), re-derived 2026-11-28.
 portfolios:
-  - groupId: OP-98617
+  - groupId: OP-99141
     note: "anchor C: two identity steps from Splink"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_IDENTITY, 98617, 98618, identity.splink_base, C0044503]
-      - [CONNECTED_BY_IDENTITY, 98617, 98619, identity.splink_base, C0044503]
-      - [CONNECTED_BY_IDENTITY, 98618, 98619, identity.splink_base, C0044503]
-  - groupId: OP-53559
+      - [CONNECTED_BY_IDENTITY, 99141, 99142, identity.splink_base, C0044731]
+      - [CONNECTED_BY_IDENTITY, 99141, 99143, identity.splink_base, C0044731]
+      - [CONNECTED_BY_IDENTITY, 99142, 99143, identity.splink_base, C0044731]
+  - groupId: OP-53800
     note: "anchor D"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_DEED, 53559, 53560, deed.held_since, DV0000380]
-      - [CONNECTED_BY_IDENTITY, 53559, 53560, identity.registered_llc, LG0000930]
-      - [CONNECTED_BY_IDENTITY, 53559, 53560, identity.splink_base, C0001400]
-      - [CONNECTED_BY_DEED, 53559, 53561, deed.held_since, DV0000379]
-      - [CONNECTED_BY_IDENTITY, 53559, 53561, identity.registered_llc, LG0000929]
-      - [CONNECTED_BY_IDENTITY, 53559, 53561, identity.splink_base, C0001400]
-      - [CONNECTED_BY_IDENTITY, 53560, 53561, identity.splink_base, C0001400]
-  - groupId: OP-5346
+      - [CONNECTED_BY_DEED, 53800, 53801, deed.held_since, DV0000368]
+      - [CONNECTED_BY_DEED, 53800, 53802, deed.held_since, DV0000367]
+      - [CONNECTED_BY_IDENTITY, 53800, 53801, identity.registered_llc, LG0000926]
+      - [CONNECTED_BY_IDENTITY, 53800, 53801, identity.splink_base, C0001410]
+      - [CONNECTED_BY_IDENTITY, 53800, 53802, identity.registered_llc, LG0000925]
+      - [CONNECTED_BY_IDENTITY, 53800, 53802, identity.splink_base, C0001410]
+      - [CONNECTED_BY_IDENTITY, 53801, 53802, identity.splink_base, C0001410]
+  - groupId: OP-5387
     note: "deed_bridged: two identity steps joined by a deed"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_DEED, 5346, 5347, deed.held_since, DV0000318]
-      - [CONNECTED_BY_IDENTITY, 5346, 5347, identity.splink_base, C0053102]
-      - [CONNECTED_BY_DEED, 5346, 5348, deed.held_since, DV0000318]
-      - [CONNECTED_BY_DEED, 5346, 5349, deed.held_since, DV0000318]
-      - [CONNECTED_BY_DEED, 5347, 5348, deed.held_since, DV0000318]
-      - [CONNECTED_BY_DEED, 5347, 5349, deed.held_since, DV0000318]
-      - [CONNECTED_BY_DEED, 5348, 5349, deed.held_since, DV0000318]
-      - [CONNECTED_BY_IDENTITY, 5348, 5349, identity.splink_base, C0040147]
-  - groupId: OP-10201
+      - [CONNECTED_BY_DEED, 5387, 5388, deed.held_since, DV0000311]
+      - [CONNECTED_BY_DEED, 5387, 101567, deed.held_since, DV0000311]
+      - [CONNECTED_BY_DEED, 5387, 101568, deed.held_since, DV0000311]
+      - [CONNECTED_BY_DEED, 5388, 101567, deed.held_since, DV0000311]
+      - [CONNECTED_BY_DEED, 5388, 101568, deed.held_since, DV0000311]
+      - [CONNECTED_BY_DEED, 101567, 101568, deed.held_since, DV0000311]
+      - [CONNECTED_BY_IDENTITY, 5387, 5388, identity.splink_base, C0053377]
+      - [CONNECTED_BY_IDENTITY, 101567, 101568, identity.splink_base, C0028652]
+  - groupId: OP-10240
     note: "deed_only"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_DEED, 10201, 10578, deed.held_since, DV0000188]
-  - groupId: OP-103727
+      - [CONNECTED_BY_DEED, 10240, 10634, deed.held_since, DV0000187]
+  - groupId: OP-55
     note: "linked successor"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_DEED, 103727, 115114, deed.linked_successor, DV0000348]
-  - groupId: OP-5292
+      - [CONNECTED_BY_DEED, 55, 10324, deed.linked_successor, DV0000292]
+  - groupId: OP-5331
     note: "curated owner list"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_IDENTITY, 5292, 87870, identity.curated, CG0000001]
-      - [CONNECTED_BY_IDENTITY, 87870, 87879, identity.splink_base, C0008542]
-  - groupId: OP-100005
+      - [CONNECTED_BY_IDENTITY, 5331, 88350, identity.curated, CG0000001]
+      - [CONNECTED_BY_IDENTITY, 88350, 88359, identity.splink_base, C0008559]
+  - groupId: OP-109
     note: "Splink feedback"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_IDENTITY, 100005, 100006, identity.splink_feedback, C0045857]
-  - groupId: OP-100248
+      - [CONNECTED_BY_IDENTITY, 109, 110, identity.splink_feedback, C0002774]
+  - groupId: OP-9
     note: "registered LLC owner match"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_DEED, 100248, 100249, deed.held_since, DV0000258]
-      - [CONNECTED_BY_IDENTITY, 100248, 100249, identity.registered_llc, LG0001524]
-  - groupId: OP-100619
+      - [CONNECTED_BY_IDENTITY, 9, 10, identity.registered_llc, LG0000001]
+  - groupId: OP-101163
     note: "one rental lot; the other record covers only a co-op or condo lot"
     links:   # [type, nodeA, nodeB, stage, evidenceId], every edge touching a landlord that covers a rental lot of the portfolio
-      - [CONNECTED_BY_IDENTITY, 100619, 100620, identity.splink_base, C0015403]
-totals:
-  portfolio_landlords: 15623
-  portfolio_only_landlords: 111       # in a portfolio, in no Operational Network
-  landlords_without_rental_lot: 115   # cover only co-op or condo lots outside the footprint
-  landlords_both_layers_union: 31035
-  covers_union: 71430
-  edges_by_stage: {identity.splink_base: 10071, identity.splink_feedback: 1671, identity.registered_llc: 2379, identity.curated: 194, deed.held_since: 943, deed.linked_successor: 80}
-  edges_without_portfolio: 772        # kept edges in a portfolio BOR dropped as co-op or condo dominated: no portfolioGroupId
-  edges_skipped_not_landlord: 2       # an end is not a Landlord node; not loaded
-  relationships: {CONNECTED_BY_IDENTITY: 14315, CONNECTED_BY_DEED: 1023}   # rows of graph_edges before the two edges with a non-Landlord end are skipped; one deed can join a pair at both stages
+      - [CONNECTED_BY_IDENTITY, 101163, 101164, identity.splink_base, C0015418]

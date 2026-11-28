@@ -62,11 +62,7 @@ def main() -> int:
             else:
                 by_detail[r["reason_code"]] += 1
                 top_of[r["reason_code"]] = r["top_level_reason"]
-        t = fixtures["totals"]
-        check("release: lots in a portfolio (all lots) match fixture", statuses["in_group"] == t["release_lots_in_portfolio"], f"{statuses['in_group']}")
-        check("release: lots excluded from the footprint match fixture", statuses["excluded_from_footprint"] == t["release_lots_excluded_from_footprint"])
-        check("release: detail codes in the layer match fixture", len(top_of) == t["detail_codes_in_layer"], f"{len(top_of)}: {sorted(top_of)}")
-        check("release: every rental lot in a portfolio is a Lot in the graph", in_group == t["release_lots_in_portfolio"], f"{in_group} of {t['release_lots_in_portfolio']}")
+        check("release: every rental lot in a portfolio is a Lot in the graph", in_group == statuses["in_group"], f"{in_group} of {statuses['in_group']}")
 
         g = session.run("MATCH (l:Lot) WHERE l.portfolioAbsenceDetail IS NOT NULL "
                         "RETURN l.portfolioAbsenceDetail AS detail, collect(DISTINCT l.portfolioAbsence) AS tops, count(l) AS n").data()

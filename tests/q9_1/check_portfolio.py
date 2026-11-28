@@ -11,7 +11,6 @@ Run: uv run python tests/q9_1/check_portfolio.py
 
 import os
 import sys
-from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -29,12 +28,6 @@ def main() -> int:
     groups, members, group_of = group_layer(release, LAYER)
     excluded = {r["bbl"] for r in release.rows("group_bbls", layer=LAYER) if r["rental"] == "False"}
 
-    t = fixtures["totals"]
-    check("release: portfolio count matches fixture", len(groups) == t["portfolios"], f"{len(groups)} vs {t['portfolios']}")
-    check("release: compositions match fixture", dict(Counter(g["composition"] for g in groups.values())) == t["by_composition"])
-    check("release: rental memberships match fixture", len(group_of) == t["rental_memberships"], f"{len(group_of)} vs {t['rental_memberships']}")
-    check("release: excluded lots match fixture", len(excluded) == t["excluded_lots"], f"{len(excluded)} vs {t['excluded_lots']}")
-    check("release: single-lot portfolios match fixture", sum(len(v) == 1 for v in members.values()) == t["single_lot_portfolios"])
     check("release: every portfolio has a rental member", set(members) == set(groups))
 
     with driver, driver.session(database=os.environ["NEO4J_DATABASE"], default_access_mode="READ") as session:

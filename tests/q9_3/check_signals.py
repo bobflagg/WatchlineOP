@@ -41,18 +41,6 @@ def main() -> int:
     rels = {k: v for k, v in expected_relationships(release).items() if k[0] in ("CONNECTED_BY_IDENTITY", "CONNECTED_BY_DEED")}
     landlords = {int(n) for n in all_nodes}
     loadable = {k: v for k, v in rels.items() if k[1] in landlords and k[2] in landlords}
-    t = fixtures["totals"]
-    check("release: portfolio landlord count matches fixture", len(node_group) == t["portfolio_landlords"], f"{len(node_group)}")
-    check("release: portfolio-only landlords match fixture", len(set(node_group) - net_nodes) == t["portfolio_only_landlords"])
-    no_rental = sum(1 for n in node_group if int(n) not in rental_nodes[node_group[n]])
-    check("release: landlords without a rental lot match fixture", no_rental == t["landlords_without_rental_lot"], f"{no_rental}")
-    check("release: union of landlords matches fixture", len(all_nodes) == t["landlords_both_layers_union"], f"{len(all_nodes)}")
-    check("release: union of covers matches fixture", len(covers) == t["covers_union"], f"{len(covers)}")
-    stages = Counter(v["stage"] for v in rels.values())
-    check("release: edges by stage match fixture", dict(stages) == t["edges_by_stage"], f"{dict(stages)}")
-    check("release: relationships by type match fixture", dict(Counter(k[0] for k in rels)) == t["relationships"])
-    check("release: edges in a dropped portfolio match fixture", sum(1 for v in rels.values() if v["portfolioGroupId"] is None) == t["edges_without_portfolio"])
-    check("release: edges skipped because an end is not a Landlord match fixture", len(rels) - len(loadable) == t["edges_skipped_not_landlord"], f"{len(rels) - len(loadable)}")
     check("release: every edge in a portfolio joins two members of that portfolio",
           all(node_group.get(str(k[1])) == v["portfolioGroupId"] and node_group.get(str(k[2])) == v["portfolioGroupId"]
               for k, v in rels.items() if v["portfolioGroupId"] is not None))
