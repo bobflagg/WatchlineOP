@@ -1,7 +1,7 @@
 """Check Q28.1 (Housing Court cases of a building) against the frozen source. Read-only on both databases.
 
 Each fixture building is re-derived from the source (tests/q28_1/expected.sql), looked up with lookup.cypher and compared case by case. Fixture
-values are compared with the source too, so a stale fixture fails. Then graph totals equal the source totals, the odd-value counts match, no case
+values are compared with the source too, so a stale fixture fails. Whole-database totals are not stored in fixtures; graph totals equal the source totals, the odd-value counts match, no case
 lacks a building, and nothing beyond the nine properties is stored. Counting unit: cases. Any failure or error is a failure.
 Run: uv run python tests/q28_1/check_litigation.py
 """
@@ -68,10 +68,6 @@ def main() -> int:
                     check(f"{f['bin']}: case {e['litigationId']} equals the fixture", ok, str(row))
             cur.execute(totals_sql)
             t = dict(zip(("on_reg", "loaded", "excluded", "no_open", "old", "future", "findings", "no_harass", "no_resp"), (int(x) for x in cur.fetchone())))
-        check("fixture excluded count equals the source", t["excluded"] == fx["out_of_scope"]["rows"], str(t["excluded"]))
-        for key, fkey in (("loaded", "loaded"), ("no_open", "no_open_date"), ("old", "before_1990"), ("future", "after_snapshot"),
-                          ("findings", "findings"), ("no_harass", "no_harassment"), ("no_resp", "no_respondent")):
-            check(f"fixture {fkey} equals the source", t[key] == fx["totals"][fkey], str(t[key]))
         g = s.run("""MATCH (c:Litigation) RETURN count(c) AS n,
                      count(CASE WHEN c.caseOpenDate IS NULL THEN 1 END) AS noOpen, count(CASE WHEN c.caseOpenDate < date('1990-01-01') THEN 1 END) AS old,
                      count(CASE WHEN c.caseOpenDate > date('2026-07-31') THEN 1 END) AS future,

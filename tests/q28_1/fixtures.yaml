@@ -1,4 +1,4 @@
-# Q28.1 fixtures. hpd_litigations (data through 2026-07-09) and hpd_registrations (frozen baseline, data/README.md).
+# Q28.1 fixtures. watchline database (data through 2026-10-30), re-derived 2026-11-29.
 # check_litigation.py re-derives each from the source, so a stale fixture fails. Counting unit: cases. No person's name is recorded here.
 buildings:
   - bin: "3013901"
@@ -26,14 +26,4 @@ buildings:
   - bin: "1053600"
     label: "a case with no respondent (31582): absent, not an empty string"
     expect: {litigationId: 31582, respondent: null}
-out_of_scope:
-  # a case whose BIN is not a registered building is absent from the graph
-  rows: 1483
-totals:
-  loaded: 210169
-  no_open_date: 289
-  before_1990: 3
-  after_snapshot: 1
-  findings: 217
-  no_harassment: 5990
-  no_respondent: 2919
+# Whole-database totals (loaded, excluded, odd-value counts) are not stored: the check compares graph totals with the source directly.
