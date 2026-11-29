@@ -1,5 +1,5 @@
 -- Q17.3 expected answers: the latest deed of a lot (by recorded date) and the lot's latest registration date. Independent of the graph.
--- real_property_master, real_property_legals, hpd_registrations (frozen baseline, 2026-05-29). Deeds are those of Q12.1 (current version of each
+-- real_property_master, real_property_legals, hpd_registrations (`watchline`, data through 2026-10-30). Deeds are those of Q12.1 (current version of each
 -- document, the eight deed types, a multi-lot deed is one deed). Deeds recorded on the latest date all come back, none is chosen.
 -- The check derives older-than-the-latest-deed: holds when the latest registration date is before the deed's recorded date, does-not-hold when
 -- it is the same day or later, cannot-tell with no deed, no dated registration or no registration.

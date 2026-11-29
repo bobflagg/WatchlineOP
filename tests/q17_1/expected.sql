@@ -1,4 +1,4 @@
--- Q17.1 expected answers: is a lot's registration missing? Independent of the graph. hpd_registrations, pluto_latest (frozen baseline, 2026-05-29).
+-- Q17.1 expected answers: is a lot's registration missing? Independent of the graph. hpd_registrations, pluto_latest (`watchline`, data through 2026-10-30).
 -- Rules (decision 2026-11-18): the lot has a registration row (hpd_row) or not. A registration is one (valid BIN, registrationid > 0) pair on a row of
 -- the lot (Q2.1); placeholder id 0 and missing or placeholder BINs are not usable. A lot with rows but no usable pair is registered with
 -- no usable registration. Registered buildings are the distinct valid BINs. PLUTO's building count is kept as recorded (absent when null or not in PLUTO).

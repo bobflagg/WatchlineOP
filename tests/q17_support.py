@@ -1,4 +1,4 @@
-"""Shared helpers for the Q17 checks: derive the missing, lapsed, older-than-deed and threshold answers from the frozen source, independent of the graph."""
+"""Shared helpers for the Q17 checks: derive the missing, lapsed, older-than-deed and threshold answers from the `watchline` source (data through 2026-10-30), independent of the graph."""
 
 import os
 import sys
@@ -9,7 +9,7 @@ sys.path.insert(0, str(HERE))
 from q14_support import DEED_TYPES, check, connect, finish  # noqa: E402,F401
 
 ROOT = HERE.parent
-AS_OF = "2026-05-29"
+AS_OF = "2026-10-30"
 THRESHOLD = 3
 
 
