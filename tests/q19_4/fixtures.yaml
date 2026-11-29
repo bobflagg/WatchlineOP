@@ -1,4 +1,4 @@
-# Q19.4 stage precision as a method property (BOR release v0.3.0, method_metrics.csv; run 2026-05-29-869bd299).
+# Q19.4 stage precision as a method property (method_metrics.csv; watchline, BOR run 2026-10-30-d416292c; re-derived 2026-11-29).
 # check_method.py re-derives `evaluated` from the release. In this release none of the stages that join portfolio landlords has a
 # benchmark precision, so the answer says "not evaluated"; a figure, when a release supplies one, is stated per stage and never as a
 # link probability.
@@ -10,5 +10,5 @@ stages:
   - {stage: deed.held_since, evaluated: false}
   - {stage: deed.linked_successor, evaluated: false}
 portfolios:    # portfolios whose link stages the lookup must return
-  - {groupId: OP-100039, stages: [identity.registered_llc, identity.splink_base]}
-  - {groupId: OP-10201, stages: [deed.held_since]}
+  - {groupId: OP-100581, stages: [identity.registered_llc, identity.splink_base]}
+  - {groupId: OP-10240, stages: [deed.held_since]}
