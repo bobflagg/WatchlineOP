@@ -1,4 +1,4 @@
-# Q26.3 fixtures (BOR release v0.3.0, run 2026-05-29-869bd299). check_layer_absence.py re-derives each from bbl_status and group_bbls.
+# Q26.3 fixtures (BOR run 2026-10-30-d416292c; re-derived 2026-11-29). check_layer_absence.py re-derives each from bbl_status and group_bbls.
 # network / portfolio: in_group, or the top-level reason and detail code. Group ids are not asserted here (see Q19.1).
 cases:
   - {bbl: "1000160180", network: in_group, portfolio: {reason: excluded_by_policy, detail: coop_condo_dominated}, label: "20 River Terrace: in ON-1710, out of the portfolio by policy"}
