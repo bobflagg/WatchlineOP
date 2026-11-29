@@ -1,5 +1,5 @@
 -- Q27.3 expected answers: the pest complaint problems recorded against a building in a period, by pest (problemcode) and status. Independent of the graph.
--- hpd_complaints_and_problems (data through 2026-07-07) and hpd_registrations (frozen baseline, data/README.md).
+-- hpd_complaints_and_problems and hpd_registrations in `watchline` (data through 2026-10-30), re-derived 2026-11-29.
 -- Rules (Q27 pest extension, 2026-11-21): same scope as Q27.1 (problems received since 2021-01-01, BBL HPD-registered, BIN a registered valid BIN). A pest
 -- complaint problem is one whose minorcategory is 'PESTS'; the pest is its problemcode as recorded (MICE, ROACHES, OTHER, BED BUGS, FLIES, TERMITES, FLEAS).
 -- OTHER is not a pest name and never means mice. Open = problemstatus 'OPEN' at the snapshot. Counting unit: problem records (problemid unique),

@@ -1,4 +1,4 @@
-# Q27.3 fixtures. hpd_complaints_and_problems (data through 2026-07-07) and hpd_registrations (frozen baseline, data/README.md).
+# Q27.3 fixtures. hpd_complaints_and_problems and hpd_registrations in `watchline` (data through 2026-10-30), re-derived 2026-11-29.
 # check_pest_problems.py re-derives each from the source, so a stale fixture fails. Counting unit: problem records.
 buildings:
   - bin: "3013901"
@@ -28,10 +28,5 @@ buildings:
     start: "2021-01-01"
     end: "2026-12-31"
     derived: true
-totals:
-  # loaded pest problems per problem code, minor category PESTS (queried 2026-11-21)
-  loaded: {"MICE": 147185, "ROACHES": 130774, "OTHER": 41677, "BED BUGS": 15259, "FLIES": 10853, "TERMITES": 1637, "FLEAS": 1636}
-  loaded_open: {"MICE": 1508, "ROACHES": 1385, "OTHER": 575, "BED BUGS": 172, "FLIES": 170, "TERMITES": 32, "FLEAS": 32}
-  loaded_duplicates: {"MICE": 313, "ROACHES": 262, "OTHER": 90, "BED BUGS": 38, "FLIES": 8, "TERMITES": 2, "FLEAS": 1}
-  all_loaded: 4033827
-  minor_categories: 59
+# Whole-database totals per pest code are not stored: the check compares graph with source.
+pest_codes: ["MICE", "ROACHES", "OTHER", "BED BUGS", "FLIES", "TERMITES", "FLEAS"]

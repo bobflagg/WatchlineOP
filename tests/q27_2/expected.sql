@@ -1,5 +1,5 @@
 -- Q27.2 expected answers: complaint problems per residential unit for a building in a period. Independent of the graph.
--- hpd_complaints_and_problems, hpd_registrations, pluto_latest 26v1 (frozen baseline, data/README.md).
+-- hpd_complaints_and_problems, hpd_registrations, pluto_latest 26v1 in `watchline` (data through 2026-10-30), re-derived 2026-11-29.
 -- Rules (decision 2026-11-19): numerator = problems of the BIN received in the period (on or after 2021-01-01, the load window) whose own BBL is
 -- HPD-registered (the Q27.1 load scope); denominator = PLUTO unitsres of each lot the BIN is registered on (lot-wide). A BIN on several lots gets one
 -- row per lot, never a sum. unitsres 0 or absent (lot not in PLUTO) gives "rate unavailable", never 0 or infinity. rate = problems / unitsres over

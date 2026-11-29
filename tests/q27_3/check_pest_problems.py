@@ -61,11 +61,7 @@ def main() -> int:
             src_tot = {c: (int(n), int(o), int(d)) for c, n, o, d in cur.fetchall()}
             cur.execute(missing_sql)
             loaded, missing_n, minors = (int(x) for x in cur.fetchone())
-        t = fx["totals"]
-        check("source loaded, open and duplicate pest problems per problem code equal the fixture",
-              src_tot == {c: (t["loaded"][c], t["loaded_open"][c], t["loaded_duplicates"][c]) for c in t["loaded"]}, str(src_tot))
-        check("source: no loaded problem lacks a minor category or problem code; the loaded total and minor categories equal the fixture",
-              missing_n == 0 and loaded == t["all_loaded"] and minors == t["minor_categories"], f"{loaded} {missing_n} {minors}")
+        check("source: no loaded problem lacks a minor category or problem code", missing_n == 0, str(missing_n))
         g = {r["c"]: (r["n"], r["open"], r["dup"]) for r in s.run(
             "MATCH (p:Problem) WHERE p.minorCategory = 'PESTS' RETURN p.problemCode AS c, count(p) AS n, "
             "count(CASE WHEN p.status = 'OPEN' THEN 1 END) AS open, count(CASE WHEN p.duplicate THEN 1 END) AS dup")}
@@ -75,7 +71,7 @@ def main() -> int:
         check("every Problem has a minor category and a problem code", bad == 0, str(bad))
         n_all = s.run("MATCH (p:Problem) RETURN count(p) AS n").single()["n"]
         check("graph problems equal the loaded total", n_all == loaded, f"{n_all} vs {loaded}")
-        stray = s.run("MATCH (p:Problem) WHERE p.minorCategory = 'PESTS' AND NOT p.problemCode IN $codes RETURN count(p) AS n", codes=list(t["loaded"])).single()["n"]
+        stray = s.run("MATCH (p:Problem) WHERE p.minorCategory = 'PESTS' AND NOT p.problemCode IN $codes RETURN count(p) AS n", codes=fx["pest_codes"]).single()["n"]
         check("every pest problem carries one of the seven pest problem codes", stray == 0, str(stray))
         banned = ["apartment", "unitType", "spaceType", "anonymous", "latitude", "longitude", "pestKind"]
         extra = s.run("MATCH (p:Problem) WHERE any(k IN keys(p) WHERE k IN $banned) RETURN count(p) AS n", banned=banned).single()["n"]

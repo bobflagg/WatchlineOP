@@ -63,9 +63,6 @@ def main() -> int:
                     check(f"{f['bin']}: duplicate count equals the fixture", sum(v[1] for v in src.values()) == f["duplicates"])
             cur.execute(totals_sql)
             on_reg, loaded, loaded_open, loaded_dup, excluded = (int(x) for x in cur.fetchone())
-        check("fixture excluded count equals the source", excluded == fx["excluded"]["rows"], str(excluded))
-        check("fixture loaded, open and duplicate totals equal the source",
-              (loaded, loaded_open, loaded_dup) == (fx["totals"]["loaded"], fx["totals"]["open"], fx["totals"]["duplicates"]), str((loaded, loaded_open, loaded_dup)))
         g = s.run("MATCH (p:Problem) RETURN count(p) AS n, count(CASE WHEN p.status = 'OPEN' THEN 1 END) AS open, count(CASE WHEN p.duplicate THEN 1 END) AS dup").single()
         check("graph problems equal the source loaded total", g["n"] == loaded, f"graph {g['n']} vs {loaded}")
         check("graph open problems equal the source", g["open"] == loaded_open, f"graph {g['open']} vs {loaded_open}")

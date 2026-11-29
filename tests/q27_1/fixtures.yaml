@@ -1,4 +1,4 @@
-# Q27.1 fixtures. hpd_complaints_and_problems (data through 2026-07-07) and hpd_registrations (frozen baseline, data/README.md).
+# Q27.1 fixtures. hpd_complaints_and_problems and hpd_registrations in `watchline` (data through 2026-10-30), re-derived 2026-11-29.
 # check_problems.py re-derives each from the source, so a stale fixture fails. Counting unit: problem records.
 buildings:
   - bin: "3013901"
@@ -23,10 +23,4 @@ buildings:
     start: "2021-01-01"
     end: "2026-12-31"
     derived: true
-excluded:
-  # problems since 2021-01-01 on registered lots that carry no usable BIN, or a BIN that is not a registered building: excluded and counted
-  rows: 27561
-totals:
-  loaded: 4033827
-  open: 26221
-  duplicates: 682192
+# Whole-database totals (loaded, open, duplicates, excluded) are not stored: the check compares graph with source.

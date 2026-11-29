@@ -1,5 +1,5 @@
 -- Q27.1 expected answers: the complaint problems recorded against a building in a period, by type, major category and status. Independent of the graph.
--- hpd_complaints_and_problems (data through 2026-07-07) and hpd_registrations (frozen baseline, data/README.md).
+-- hpd_complaints_and_problems and hpd_registrations in `watchline` (data through 2026-10-30), re-derived 2026-11-29.
 -- Rules (decision 2026-11-19, user choice): scope is every problem received on or after 2021-01-01 whose BBL is HPD-registered and whose BIN is a
 -- registered, valid BIN (^[1-5][0-9]{6}$, not ending 000000). Others are excluded and counted. Open = problemstatus 'OPEN' at the snapshot.
 -- Counting unit: problem records (problemid is unique), duplicate-flagged ones included and counted apart; distinct complaints (complaintid) are
