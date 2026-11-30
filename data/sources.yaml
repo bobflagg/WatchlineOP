@@ -13,7 +13,7 @@ database:
   engine: PostgreSQL
   access: read-only. Scripts use psycopg and .env; interactive exploration uses the postgres-justfix MCP server
   checked_on: 2026-11-09
-  loaded_at: 2026-05-29 # adopted by decision 2026-11-11 as the freeze date for Q1 (matches hpd_registrations data_through); actual load date unknown
+  loaded_at: 2026-10-30 # data-through date of the `watchline` database (replaced the 2026-05-29 justfixwow freeze on 2026-11-28); each source's own cut-off is in its data_through and in the graph's SourceSnapshot nodes
   note: >-
     Several tables are partial or stale against the live sources (see data_through and
     notes below). Expected answers come only from this snapshot (specs/decisions.md).
@@ -47,7 +47,7 @@ sources:
     row_count: 17009118 # estimate
     used_for: recorded documents (deeds, mortgages) with dates and amounts
     columns_used: documentid, recordtype, crfn, borough, doctype, docdate, docamount, recordedfiled, modifieddate, goodthroughdate
-    data_through: 2026-05-29 # max recordedfiled; goodthroughdate 2026-05-31
+    data_through: 2026-10-30 # max recordedfiled (measured 2026-11-30; scripts/load_snapshots.py)
     reliability: I
     retrieved_at: null
     notes: >-
@@ -74,7 +74,7 @@ sources:
     row_count: 46338284 # estimate
     used_for: grantors, grantees, lenders and their addresses
     columns_used: documentid, recordtype, partytype, name, address1, address2, country, city, state, zip, goodthroughdate
-    data_through: 2026-05-31 # goodthroughdate of the paired master
+    data_through: 2026-10-31 # max goodthroughdate (measured 2026-11-30)
     reliability: I
     retrieved_at: null
     notes: >-
@@ -99,7 +99,7 @@ sources:
     row_count: 22657952 # estimate
     used_for: links each ACRIS document to a BBL
     columns_used: documentid, recordtype, borough, block, lot, easement, partiallot, airrights, subterraneanrights, propertytype, streetnumber, streetname, unit, goodthroughdate, bbl
-    data_through: 2026-05-31
+    data_through: 2026-10-31 # max goodthroughdate (measured 2026-11-30)
     reliability: I
     retrieved_at: null
     notes: >-
@@ -140,7 +140,7 @@ sources:
     row_count: 203236
     used_for: registered buildings (3+ units), registration dates
     columns_used: registrationid, buildingid, boroid, boro, housenumber, streetname, zip, block, lot, bin, lastregistrationdate, registrationenddate, bbl
-    data_through: 2026-05-29 # max lastregistrationdate
+    data_through: 2026-10-30 # max lastregistrationdate (measured 2026-11-30)
     reliability: I
     retrieved_at: null
     notes: >-
@@ -164,7 +164,7 @@ sources:
     row_count: 782024
     used_for: owners, head officers, officers, managing agents and business addresses
     columns_used: registrationcontactid, registrationid, type, contactdescription, corporationname, title, firstname, middleinitial, lastname, businesshousenumber, businessstreetname, businessapartment, businesscity, businessstate, businesszip
-    data_through: 2026-05-29 # no date column; same snapshot as hpd_registrations
+    data_through: null # no date column; the database's hpd_registrations cut-off is 2026-10-30, not a date of this table
     reliability: I
     retrieved_at: null
     notes: >-
@@ -187,7 +187,7 @@ sources:
     row_count: 1970575
     used_for: violations by class (A/B/C/I), status and dates; loaded for registered lots and buildings (Q15)
     columns_used: violationid, class, inspectiondate, violationstatus, bin, bbl, ordernumber
-    data_through: 2026-07-02 # max inspectiondate
+    data_through: 2026-11-26 # max inspectiondate (measured 2026-11-30); later than the other tables, but the table is not known to be complete
     reliability: I
     retrieved_at: null
     notes: >-
@@ -210,7 +210,7 @@ sources:
     used_for: complaints and problems by building (type, category, status, dates). About 16M problem rows; loaded for Q27 as Problem nodes since 2021-01-01 on registered lots and buildings (4,033,827 rows; user choice 2026-11-19)
     columns_used: receiveddate, problemid, complaintid, type, majorcategory, minorcategory, problemcode, problemstatus, problemduplicateflag, bin, bbl
     columns_excluded: apartment, unittype, spacetype, complaintanonymousflag, uniquekey, latitude, longitude, censustract, complaintstatus, complaintstatusdate, problemstatusdate, buildingid
-    data_through: 2026-07-07 # max receiveddate
+    data_through: 2026-11-27 # max receiveddate (measured 2026-11-30)
     reliability: I
     retrieved_at: null
     notes: >-
@@ -231,7 +231,7 @@ sources:
     row_count: 239434
     used_for: HPD-initiated Housing Court cases against owners (case type, open date, status, harassment finding, respondent)
     columns_used: litigationid, buildingid, casetype, caseopendate, casestatus, openjudgement, findingofharassment, findingdate, penalty, respondent, bin, bbl
-    data_through: 2026-07-09 # max caseopendate, excluding two rows with future dates
+    data_through: 2026-10-30 # max caseopendate, excluding dates after the load date (measured 2026-11-30)
     reliability: I
     retrieved_at: null
     notes: >-
@@ -252,7 +252,7 @@ sources:
     row_count: 4242054
     used_for: entity filings, process and registered-agent addresses
     columns_used: dosid, currententityname, initialdosfilingdate, county, jurisdiction, entitytype, dosprocessname, dosprocessaddress1, dosprocessaddress2, dosprocesscity, dosprocessstate, dosprocesszip, ceoname, registeredagentname, registeredagentaddress1, registeredagentaddress2, registeredagentcity, registeredagentstate, registeredagentzip, locationname
-    data_through: 2026-07-06 # max initialdosfilingdate
+    data_through: 2026-11-25 # max initialdosfilingdate, excluding dates after the load date (measured 2026-11-30)
     reliability: I
     retrieved_at: null
     notes: >-
