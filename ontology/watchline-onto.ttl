@@ -1011,3 +1011,81 @@ onto:respondentKeys a owl:DatatypeProperty ;
     onto:question "Q28.2" ;
     rdfs:domain onto:Litigation ;
     rdfs:range xsd:string .
+
+# --- Source snapshot class and datatype properties (cross-cutting, 2026-11-30) ---
+
+onto:SourceSnapshot a owl:Class ;
+    rdfs:label "source snapshot"@en ;
+    rdfs:comment "A record of one source's data-through date and identity: which source, how far its data runs and how that was measured. One per source; sources have different cut-offs and no single date describes the database."@en ;
+    onto:question "Q00.1" ;
+    owl:disjointWith onto:Building, onto:TaxLot, onto:Violation, onto:Problem, onto:Litigation .
+
+onto:sourceKey a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "source key"@en ;
+    rdfs:comment "The short name of a source in data/sources.yaml (bor_layers for the BOR release). Unique; it names a source, not a table or a version."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .
+
+onto:sourceTable a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "source table"@en ;
+    rdfs:comment "The database table a source was read from. Absent for the BOR release, which is a file."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .
+
+onto:dataThrough a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "data through"@en ;
+    rdfs:comment "The date of the newest record the source holds, measured from the source at load time. Specific to each source; absent where the source has no date column, and another source's date is never substituted. A later date does not make a source complete."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:date .
+
+onto:dataThroughBasis a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "data through basis"@en ;
+    rdfs:comment "How dataThrough was measured (the column and any exclusion), or why there is none."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .
+
+onto:rowCount a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "source row count"@en ;
+    rdfs:comment "Rows in the source table when loaded, including rows the loaders exclude. Not a node count. Absent for the BOR release."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:integer .
+
+onto:database a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "source database"@en ;
+    rdfs:comment "The name of the source database the snapshot was measured on."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .
+
+onto:loadedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "loaded at"@en ;
+    rdfs:comment "When the snapshot record was written to the graph; not the data-through date."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:dateTime .
+
+onto:borRunId a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "BOR run id"@en ;
+    rdfs:comment "The identifier of the BOR run that built the pinned release; present only on the BOR release's snapshot."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .
+
+onto:borSnapshotId a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "BOR snapshot id"@en ;
+    rdfs:comment "The identifier of the source snapshot the BOR run was built from; present only on the BOR release's snapshot."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .
+
+onto:borSha256 a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "BOR release checksum"@en ;
+    rdfs:comment "The SHA-256 checksum of the pinned BOR release file; present only on the BOR release's snapshot."@en ;
+    onto:question "Q00.1" ;
+    rdfs:domain onto:SourceSnapshot ;
+    rdfs:range xsd:string .

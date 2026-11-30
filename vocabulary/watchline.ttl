@@ -8,7 +8,7 @@ vocab:watchline a skos:ConceptScheme ;
     dct:title "Watchline vocabulary"@en ;
     dct:created "2026-11-11"^^xsd:date ;
     dct:description "Controlled vocabulary for the WatchlineOP landlord research ontology pipeline."@en ;
-    skos:hasTopConcept vocab:set-aside, vocab:process-address-entity-count, vocab:document, vocab:document-party, vocab:has-party, vocab:party-name, vocab:party-role, vocab:address-party-count, vocab:address-document-count, vocab:tax-lot, vocab:building, vocab:has-building, vocab:bbl, vocab:bin, vocab:address, vocab:hpd-registered, vocab:pluto-building-count, vocab:year-built, vocab:building-class, vocab:residential-units, vocab:assessed-total-value, vocab:address-resolution-outcome, vocab:candidate-street-name, vocab:related-lot, vocab:in-graph, vocab:registration, vocab:has-registration, vocab:registration-id, vocab:last-registered-date, vocab:registration-end-date, vocab:contact, vocab:has-contact, vocab:contact-type, vocab:owner-name, vocab:deed, vocab:has-deed, vocab:document-id, vocab:document-type, vocab:document-date, vocab:recorded-date, vocab:document-amount, vocab:grantee, vocab:has-grantee, vocab:grantee-name, vocab:mailing-address, vocab:address-line-two, vocab:zip-code, vocab:name-agreement, vocab:address-agreement, vocab:comparison-rule, vocab:contact-title, vocab:corporation-name, vocab:person-name, vocab:dos-entity, vocab:dos-id, vocab:dos-entity-name, vocab:entity-type, vocab:jurisdiction, vocab:initial-filing-date, vocab:dos-process-name, vocab:dos-process-address, vocab:registered-agent-name, vocab:registered-agent-address, vocab:operational-network, vocab:network-group-id, vocab:network-split, vocab:in-network, vocab:landlord, vocab:covers, vocab:landlord-name, vocab:business-address, vocab:anchor-landlord, vocab:connected-by-name, vocab:connected-by-address, vocab:connected-by-identity, vocab:link-weight, vocab:network-absence, vocab:network-absence-detail, vocab:owner-portfolio, vocab:portfolio-group-id, vocab:portfolio-composition, vocab:in-portfolio, vocab:connected-by-deed, vocab:edge-id, vocab:evidence-type, vocab:evidence-id, vocab:masked-address-edges, vocab:ownership-signal, vocab:portfolio-absence, vocab:portfolio-absence-detail, vocab:based-on-contact, vocab:grantor, vocab:has-grantor, vocab:grantor-name, vocab:not-a-sale, vocab:attributable-transfer, vocab:affiliation, vocab:borrower, vocab:lender, vocab:financing-document, vocab:has-financing-document, vocab:supporting-deed, vocab:date-basis, vocab:registration-in-force, vocab:title-registration-relation, vocab:violation, vocab:violation-id, vocab:has-violation, vocab:violation-class, vocab:violation-status, vocab:inspection-date, vocab:open-violation-rate, vocab:complaint-problem, vocab:problem-id, vocab:complaint-id, vocab:has-problem, vocab:problem-type, vocab:major-category, vocab:problem-status, vocab:received-date, vocab:duplicate-flag, vocab:complaint-rate, vocab:lot-violation-ranking, vocab:violation-concentration, vocab:agent-footprint, vocab:name-search, vocab:legal-suffix-only, vocab:retrieved-item, vocab:reported-claim, vocab:extraction-method, vocab:source-category, vocab:review-status, vocab:fact-relation, vocab:match-basis, vocab:dossier, vocab:lead, vocab:stop-reason, vocab:registry-search, vocab:registry-outcome, vocab:source-absence, vocab:litigation-case, vocab:litigation-id, vocab:has-litigation-case, vocab:case-type, vocab:case-open-date, vocab:case-status, vocab:open-judgement, vocab:harassment-finding, vocab:finding-date, vocab:case-penalty, vocab:respondent, vocab:respondent-owner-match, vocab:order-number, vocab:pest-violation, vocab:minor-category, vocab:problem-code, vocab:pest-complaint .
+    skos:hasTopConcept vocab:set-aside, vocab:process-address-entity-count, vocab:document, vocab:document-party, vocab:has-party, vocab:party-name, vocab:party-role, vocab:address-party-count, vocab:address-document-count, vocab:tax-lot, vocab:building, vocab:has-building, vocab:bbl, vocab:bin, vocab:address, vocab:hpd-registered, vocab:pluto-building-count, vocab:year-built, vocab:building-class, vocab:residential-units, vocab:assessed-total-value, vocab:address-resolution-outcome, vocab:candidate-street-name, vocab:related-lot, vocab:in-graph, vocab:registration, vocab:has-registration, vocab:registration-id, vocab:last-registered-date, vocab:registration-end-date, vocab:contact, vocab:has-contact, vocab:contact-type, vocab:owner-name, vocab:deed, vocab:has-deed, vocab:document-id, vocab:document-type, vocab:document-date, vocab:recorded-date, vocab:document-amount, vocab:grantee, vocab:has-grantee, vocab:grantee-name, vocab:mailing-address, vocab:address-line-two, vocab:zip-code, vocab:name-agreement, vocab:address-agreement, vocab:comparison-rule, vocab:contact-title, vocab:corporation-name, vocab:person-name, vocab:dos-entity, vocab:dos-id, vocab:dos-entity-name, vocab:entity-type, vocab:jurisdiction, vocab:initial-filing-date, vocab:dos-process-name, vocab:dos-process-address, vocab:registered-agent-name, vocab:registered-agent-address, vocab:operational-network, vocab:network-group-id, vocab:network-split, vocab:in-network, vocab:landlord, vocab:covers, vocab:landlord-name, vocab:business-address, vocab:anchor-landlord, vocab:connected-by-name, vocab:connected-by-address, vocab:connected-by-identity, vocab:link-weight, vocab:network-absence, vocab:network-absence-detail, vocab:owner-portfolio, vocab:portfolio-group-id, vocab:portfolio-composition, vocab:in-portfolio, vocab:connected-by-deed, vocab:edge-id, vocab:evidence-type, vocab:evidence-id, vocab:masked-address-edges, vocab:ownership-signal, vocab:portfolio-absence, vocab:portfolio-absence-detail, vocab:based-on-contact, vocab:grantor, vocab:has-grantor, vocab:grantor-name, vocab:not-a-sale, vocab:attributable-transfer, vocab:affiliation, vocab:borrower, vocab:lender, vocab:financing-document, vocab:has-financing-document, vocab:supporting-deed, vocab:date-basis, vocab:registration-in-force, vocab:title-registration-relation, vocab:violation, vocab:violation-id, vocab:has-violation, vocab:violation-class, vocab:violation-status, vocab:inspection-date, vocab:open-violation-rate, vocab:complaint-problem, vocab:problem-id, vocab:complaint-id, vocab:has-problem, vocab:problem-type, vocab:major-category, vocab:problem-status, vocab:received-date, vocab:duplicate-flag, vocab:complaint-rate, vocab:lot-violation-ranking, vocab:violation-concentration, vocab:agent-footprint, vocab:name-search, vocab:legal-suffix-only, vocab:retrieved-item, vocab:reported-claim, vocab:extraction-method, vocab:source-category, vocab:review-status, vocab:fact-relation, vocab:match-basis, vocab:dossier, vocab:lead, vocab:stop-reason, vocab:registry-search, vocab:registry-outcome, vocab:source-absence, vocab:litigation-case, vocab:litigation-id, vocab:has-litigation-case, vocab:case-type, vocab:case-open-date, vocab:case-status, vocab:open-judgement, vocab:harassment-finding, vocab:finding-date, vocab:case-penalty, vocab:respondent, vocab:respondent-owner-match, vocab:order-number, vocab:pest-violation, vocab:minor-category, vocab:problem-code, vocab:pest-complaint, vocab:source-snapshot, vocab:source-key, vocab:source-table, vocab:data-through, vocab:data-through-basis, vocab:source-row-count, vocab:source-database, vocab:loaded-at, vocab:bor-run-id, vocab:bor-snapshot-id, vocab:bor-sha256 .
 
 vocab:address-resolution-outcomes a skos:ConceptScheme ;
     skos:prefLabel "Address resolution outcomes"@en ;
@@ -2876,3 +2876,107 @@ vocab:respondent-owner-match a skos:Concept ;
     skos:definition "Answer contract: for each case, which respondent parts equal a registered owner's name after rule N3, with the owner and registration, or not matched, or not comparable."@en ;
     skos:scopeNote "Computed at answer time. A name match is a lead and does not show the respondent is the owner. No respondent or no owner name is not comparable, never different."@en ;
     dct:source "specs/questions/q28.md" .
+
+# --- Source snapshots (cross-cutting, 2026-11-30) ---
+
+vocab:source-snapshot a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "source snapshot"@en ;
+    skos:altLabel "data cut-off"@en ;
+    skos:definition "A record of one source's data-through date and identity in the graph: which source, how far its data runs, and how that was measured."@en ;
+    skos:scopeNote "One per source (for example HPD registrations or HPD complaints), because sources have different cut-offs. No single date describes the whole database. A later cut-off does not mean a source is complete."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:source-key a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "source key"@en ;
+    skos:hiddenLabel "sourcekey"@en ;
+    skos:definition "The short name of a source in data/sources.yaml, such as hpd_registrations or bor_layers."@en ;
+    skos:scopeNote "Unique among source snapshots; it names a source, not a table or a release version."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:source-table a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "source table"@en ;
+    skos:hiddenLabel "sourcetable"@en ;
+    skos:definition "The name of the database table a source was read from."@en ;
+    skos:scopeNote "Absent for the BOR release, which is a file, not a table."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:data-through a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "data through"@en ;
+    skos:altLabel "cut-off date"@en ;
+    skos:altLabel "data cut-off date"@en ;
+    skos:hiddenLabel "datathrough"@en ;
+    skos:definition "The date of the newest record the source holds, as measured from the source when it was loaded."@en ;
+    skos:scopeNote "Specific to each source, measured and never typed by hand. Absent where the source has no date column (PLUTO, HPD contacts); another source's date is never substituted. A later date does not make a source complete, and freshness limits are not test failures."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:data-through-basis a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "data through basis"@en ;
+    skos:hiddenLabel "datathroughbasis"@en ;
+    skos:definition "How the data-through date was measured, or why none exists."@en ;
+    skos:scopeNote "Names the column and any exclusion (for example dates after the load date excluded as source errors)."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:source-row-count a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "source row count"@en ;
+    skos:hiddenLabel "rowcount"@en ;
+    skos:definition "The number of rows the source table held when it was loaded."@en ;
+    skos:scopeNote "Rows in the source table, not nodes in the graph; excluded rows are included. Absent for the BOR release."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:source-database a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "source database"@en ;
+    skos:definition "The name of the source database the snapshot was measured on."@en ;
+    skos:scopeNote "Currently watchline. The graph database has the same name but is a different system."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:loaded-at a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "loaded at"@en ;
+    skos:hiddenLabel "loadedat"@en ;
+    skos:definition "When the snapshot record was written to the graph."@en ;
+    skos:scopeNote "The load time, not the data-through date."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:bor-run-id a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "BOR run id"@en ;
+    skos:altLabel "BOR run"@en ;
+    skos:hiddenLabel "borrunid"@en ;
+    skos:definition "The identifier of the BOR pipeline run that built the pinned release."@en ;
+    skos:scopeNote "Present only on the BOR release's snapshot. Group identifiers are valid only within this run."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:bor-snapshot-id a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "BOR snapshot id"@en ;
+    skos:hiddenLabel "borsnapshotid"@en ;
+    skos:definition "The identifier of the source snapshot the BOR run was built from."@en ;
+    skos:scopeNote "Present only on the BOR release's snapshot. The release is valid only with the matching database."@en ;
+    dct:source "specs/decisions.md" .
+
+vocab:bor-sha256 a skos:Concept ;
+    skos:inScheme vocab:watchline ;
+    skos:topConceptOf vocab:watchline ;
+    skos:prefLabel "BOR release checksum"@en ;
+    skos:altLabel "BOR sha256"@en ;
+    skos:hiddenLabel "borsha256"@en ;
+    skos:definition "The SHA-256 checksum of the pinned BOR release file."@en ;
+    skos:scopeNote "Present only on the BOR release's snapshot."@en ;
+    dct:source "specs/decisions.md" .

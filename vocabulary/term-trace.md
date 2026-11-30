@@ -680,3 +680,19 @@ Tagged not in the graph: the case address, coordinates and districts (the buildi
 | --- | --- |
 | Q28 | For a building, list its **litigation cases** with **case type**, **case open date**, **case status**, **open judgement**, **harassment finding** with its **finding date**, **case penalty** and **respondent**, and for each case the **respondent owner match** against the registered owner contacts; state that a case is an action brought and not a finding of fault, that only After Inquest or After Trial is a harassment finding, and that a name match is a lead. |
 | Anchor C | One closed Tenant Action opened 2023-05-15, no finding; the respondent's entity name differs from the HPD owner name under N3 (STREET vs ST): not matched. |
+
+## Source snapshots trace (cross-cutting, Q00)
+
+| Concept ID | Preferred label | Lives as | Sub-questions | Source |
+| --- | --- | --- | --- | --- |
+| `source-snapshot` | source snapshot | `SourceSnapshot` node | Q00.1 | `scripts/load_snapshots.py` |
+| `source-key` | source key | `SourceSnapshot.sourceKey` | Q00.1 | `data/sources.yaml` |
+| `source-table` | source table | `SourceSnapshot.sourceTable` | Q00.1 | source database |
+| `data-through` | data through | `SourceSnapshot.dataThrough` | Q00.1 | source database, BOR manifest |
+| `data-through-basis` | data through basis | `SourceSnapshot.dataThroughBasis` | Q00.1 | `scripts/load_snapshots.py` |
+| `source-row-count` | source row count | `SourceSnapshot.rowCount` | Q00.1 | source database |
+| `source-database` | source database | `SourceSnapshot.database` | Q00.1 | source database |
+| `loaded-at` | loaded at | `SourceSnapshot.loadedAt` | Q00.1 | `scripts/load_snapshots.py` |
+| `bor-run-id` | BOR run id | `SourceSnapshot.borRunId` | Q00.1 | BOR manifest |
+| `bor-snapshot-id` | BOR snapshot id | `SourceSnapshot.borSnapshotId` | Q00.1 | BOR manifest |
+| `bor-sha256` | BOR release checksum | `SourceSnapshot.borSha256` | Q00.1 | `data/sources.yaml` |

@@ -145,7 +145,7 @@ rules:
     names: [DosEntityShape.jurisdiction.datatype, DosEntityShape.jurisdiction.minLength, DosEntityShape.processName.datatype, DosEntityShape.processName.minLength, DosEntityShape.processAddress.datatype, DosEntityShape.processAddress.minLength, DosEntityShape.processAddressLineTwo.datatype, DosEntityShape.processAddressLineTwo.minLength, DosEntityShape.processCity.datatype, DosEntityShape.processCity.minLength, DosEntityShape.processState.datatype, DosEntityShape.processState.minLength, DosEntityShape.processZip.datatype, DosEntityShape.processZip.minLength, DosEntityShape.registeredAgentName.datatype, DosEntityShape.registeredAgentName.minLength, DosEntityShape.registeredAgentAddress.datatype, DosEntityShape.registeredAgentAddress.minLength, DosEntityShape.registeredAgentAddressLineTwo.datatype, DosEntityShape.registeredAgentAddressLineTwo.minLength, DosEntityShape.registeredAgentCity.datatype, DosEntityShape.registeredAgentCity.minLength, DosEntityShape.registeredAgentState.datatype, DosEntityShape.registeredAgentState.minLength, DosEntityShape.registeredAgentZip.datatype, DosEntityShape.registeredAgentZip.minLength]
   - id: Q5-R3
     question: Q5
-    rule: "initialFilingDate is not after the snapshot date (2026-07-06)"
+    rule: "initialFilingDate is not after the DOS source cut-off (the nys_corporations SourceSnapshot dataThrough)"
     covered_by: check
     names: [queries/checks/q05-filing-date-not-future.cypher]
     note: "Date comparison against a constant; outside what shacl2cypher compiles."
@@ -287,7 +287,7 @@ rules:
     names: [PortfolioMaskedAddressShape.portfolioMaskedAddressText.datatype, PortfolioMaskedAddressShape.portfolioMaskedAddressText.minCount, PortfolioMaskedAddressShape.portfolioMaskedAddressText.minLength, PortfolioMaskedAddressShape.portfolioMaskedAddressDegree.datatype, PortfolioMaskedAddressShape.portfolioMaskedAddressDegree.minCount, PortfolioMaskedAddressShape.portfolioMaskedAddressDegree.minInclusive, PortfolioMaskedAddressShape.maskedIdentities.datatype, PortfolioMaskedAddressShape.maskedIdentities.minCount, PortfolioMaskedAddressShape.maskedIdentities.minInclusive]
   - id: Q6-R3
     question: Q6
-    rule: "Masked address texts are unique within each method; no node has two of the labels NetworkMaskedAddress, PortfolioMaskedAddress, MailDropAddress; the list key is address|zip5; the identity counts of portfolio masked addresses sum to 5298"
+    rule: "Masked address texts are unique within each method; no node has two of the labels NetworkMaskedAddress, PortfolioMaskedAddress, MailDropAddress; the list key is address|zip5; every portfolio masked address counts at least one masked identity (the total equals the release, checked by the loader and tests/q6_3)"
     covered_by: check
     names: [queries/checks/q06-addresses.cypher]
     note: "tests/q6_2 and q6_4 compare every node with the release and the list."
@@ -480,6 +480,30 @@ rules:
     covered_by: test
     names: [tests/q28_1/check_litigation.py, tests/q28_2/check_respondent.py]
     note: "Anchor C fixture: one closed Tenant Action opened 2023-05-15, no finding; respondent differs from the HPD owner under N3 (STREET vs ST). Load check: scripts/load_litigations.py."
+  # --- Source snapshots (cross-cutting Q00; ontology/ontology-notes.md "Source snapshots") ---
+  - id: Q00-R1
+    question: Q00
+    rule: "Every SourceSnapshot has sourceKey, dataThroughBasis, database (text) and loadedAt (datetime); sourceTable, borRunId, borSnapshotId and borSha256 are text, dataThrough is a date and rowCount a non-negative integer when present; sourceKey is unique"
+    covered_by: compiled
+    names: [SourceSnapshotShape.borRunId.datatype, SourceSnapshotShape.borSha256.datatype, SourceSnapshotShape.borSnapshotId.datatype, SourceSnapshotShape.dataThrough.datatype, SourceSnapshotShape.dataThroughBasis.datatype, SourceSnapshotShape.dataThroughBasis.minCount, SourceSnapshotShape.database.datatype, SourceSnapshotShape.database.minCount, SourceSnapshotShape.loadedAt.datatype, SourceSnapshotShape.loadedAt.minCount, SourceSnapshotShape.rowCount.datatype, SourceSnapshotShape.rowCount.minInclusive, SourceSnapshotShape.sourceKey.datatype, SourceSnapshotShape.sourceKey.minCount, SourceSnapshotShape.sourceTable.datatype]
+    note: "Native constraint source_snapshot_key_unique (tests/negative/q00 case: duplicate source key)."
+  - id: Q00-N1
+    question: Q00
+    rule: "One SourceSnapshot per sourceKey"
+    covered_by: native
+    names: [source_snapshot_key_unique]
+  - id: Q00-R2
+    question: Q00
+    rule: "BOR properties only on the bor_layers snapshot; a snapshot has no relationships; no data node stores a data-through date or basis; every table source has a source table"
+    covered_by: check
+    names: [queries/checks/q00-snapshots.cypher]
+    note: "Conditional and absence rules are outside what shacl2cypher compiles."
+  - id: Q00-R3
+    question: Q00
+    rule: "One snapshot per source (ten database tables and the BOR release); each dataThrough, rowCount and the BOR run id equal the source database and the pinned manifest"
+    covered_by: test
+    names: [tests/q_snapshots/check_snapshots.py]
+    note: "Load: scripts/load_snapshots.py. Cut-offs differ by source."
   # --- Q16 (ontology/ontology-notes.md, Q16 "Rules for Stage 6 shapes"; retrieval-extraction only, no graph element, so no SHACL shape) ---
   - id: Q16-R1
     question: Q16

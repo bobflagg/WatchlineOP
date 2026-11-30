@@ -1,0 +1,99 @@
+# Cross-cutting schema "Q00": source cut-off dates in the graph (decision 2026-11-30), asked by a downstream application. Not a competency question.
+# Adds one node, SourceSnapshot, one per source (sources have different cut-offs; no global date is stored), loaded by scripts/load_snapshots.py.
+# dataThrough is measured from the source database and the BOR manifest at load time, never copied from data/sources.yaml.
+question: Q00
+concept_base: https://watchline.example/vocab/
+database: watchline
+sources: [pluto, acris_master, acris_parties, acris_legals, hpd_registrations, hpd_contacts, hpd_violations, hpd_complaints, hpd_litigations, nys_corporations, bor_layers]
+
+graph:
+  constraints:
+    - {name: source_snapshot_key_unique, label: SourceSnapshot, property: sourceKey, kind: unique}
+
+  nodes:
+    SourceSnapshot:
+      concept: source-snapshot
+      key: sourceKey
+      scope: >-
+        One SourceSnapshot per source in scripts/load_snapshots.py: the ten database tables the loaders read and the pinned BOR release (11 nodes).
+        Counting unit: sources.
+      proved_by: tests/q_snapshots/check_snapshots.py
+      properties:
+        sourceKey:
+          concept: source-key
+          type: string
+          source: "derived: the source key in data/sources.yaml (bor_layers for the release)"
+          rule: Identity. Unique.
+          null_policy: never absent
+        sourceTable:
+          concept: source-table
+          type: string
+          source: "derived: the table name in scripts/load_snapshots.py"
+          rule: The source table the dates and counts were measured on.
+          null_policy: absent for the BOR release
+        dataThrough:
+          concept: data-through
+          type: date
+          source: "derived: max of the date column named in dataThroughBasis (database), or the BOR manifest snapshot_date"
+          rule: Measured at load time from the source, never typed by hand; dates after the load date are excluded for litigations and DOS filings.
+          null_policy: "absent when the source has no date column (PLUTO, HPD contacts); another source's date is never substituted"
+        dataThroughBasis:
+          concept: data-through-basis
+          type: string
+          source: "derived: the measurement rule in scripts/load_snapshots.py"
+          rule: Says which column was measured, any exclusion, or why there is no date.
+          null_policy: never absent
+        rowCount:
+          concept: source-row-count
+          type: integer
+          source: "derived: count(*) of the source table"
+          rule: Rows in the source table, including rows the loaders exclude.
+          null_policy: absent for the BOR release
+        database:
+          concept: source-database
+          type: string
+          source: "derived: current_database() of the source database"
+          rule: As reported by the database.
+          null_policy: never absent
+        loadedAt:
+          concept: loaded-at
+          type: datetime
+          source: "derived: the load time"
+          rule: When scripts/load_snapshots.py wrote the node; not the data-through date.
+          null_policy: never absent
+        borRunId:
+          concept: bor-run-id
+          type: string
+          source: "derived: manifest run_id of the pinned BOR release"
+          rule: As recorded in the manifest.
+          null_policy: present only on the bor_layers snapshot
+        borSnapshotId:
+          concept: bor-snapshot-id
+          type: string
+          source: "derived: manifest snapshot_id of the pinned BOR release"
+          rule: As recorded in the manifest.
+          null_policy: present only on the bor_layers snapshot
+        borSha256:
+          concept: bor-sha256
+          type: string
+          source: "derived: sha256 of the BOR release in data/sources.yaml"
+          rule: As pinned in data/sources.yaml.
+          null_policy: present only on the bor_layers snapshot
+
+  relationships: {}
+
+answer:
+  Q00.1:
+    lookup: tests/q_snapshots/lookup.cypher
+    fields:
+      dataThrough:      {concept: data-through, source: SourceSnapshot.dataThrough, type: date, counting_unit: sources, null_policy: "absent when the source has no date column; never use another source's date"}
+      dataThroughBasis: {concept: data-through-basis, source: SourceSnapshot.dataThroughBasis, type: string, null_policy: never absent}
+      rowCount:         {concept: source-row-count, source: SourceSnapshot.rowCount, type: integer, null_policy: absent for the BOR release}
+      loadedAt:         {concept: loaded-at, source: SourceSnapshot.loadedAt, type: datetime, null_policy: never absent}
+    note: "Each answer cites the cut-off of every source it used. A later cut-off does not mean a source is complete."
+
+diagnostics: []
+
+not_stored:   # deliberately absent from the graph
+  - {term: a single database-wide cut-off date, reason: "sources differ; each answer cites its own sources' dates"}
+  - {term: content fingerprints, reason: "kept in tests/snapshot.yaml for the test gate, not needed to answer"}

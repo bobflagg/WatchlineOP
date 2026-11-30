@@ -161,3 +161,14 @@ https://watchline.example/vocab/finding-date,https://watchline.example/onto/find
 https://watchline.example/vocab/case-penalty,https://watchline.example/onto/penalty,datatype_property,Litigation.penalty,Q28.1,
 https://watchline.example/vocab/respondent,https://watchline.example/onto/respondent,datatype_property,Litigation.respondent,Q28.1;Q28.2,
 https://watchline.example/vocab/respondent,https://watchline.example/onto/respondentKeys,datatype_property,Litigation.respondentKeys,Q28.2,derived N3 keys; the same concept as respondent
+https://watchline.example/vocab/source-snapshot,https://watchline.example/onto/SourceSnapshot,class,SourceSnapshot,Q00.1,one per source; no single database date
+https://watchline.example/vocab/source-key,https://watchline.example/onto/sourceKey,datatype_property,SourceSnapshot.sourceKey,Q00.1,
+https://watchline.example/vocab/source-table,https://watchline.example/onto/sourceTable,datatype_property,SourceSnapshot.sourceTable,Q00.1,
+https://watchline.example/vocab/data-through,https://watchline.example/onto/dataThrough,datatype_property,SourceSnapshot.dataThrough,Q00.1,
+https://watchline.example/vocab/data-through-basis,https://watchline.example/onto/dataThroughBasis,datatype_property,SourceSnapshot.dataThroughBasis,Q00.1,
+https://watchline.example/vocab/source-row-count,https://watchline.example/onto/rowCount,datatype_property,SourceSnapshot.rowCount,Q00.1,
+https://watchline.example/vocab/source-database,https://watchline.example/onto/database,datatype_property,SourceSnapshot.database,Q00.1,
+https://watchline.example/vocab/loaded-at,https://watchline.example/onto/loadedAt,datatype_property,SourceSnapshot.loadedAt,Q00.1,
+https://watchline.example/vocab/bor-run-id,https://watchline.example/onto/borRunId,datatype_property,SourceSnapshot.borRunId,Q00.1,
+https://watchline.example/vocab/bor-snapshot-id,https://watchline.example/onto/borSnapshotId,datatype_property,SourceSnapshot.borSnapshotId,Q00.1,
+https://watchline.example/vocab/bor-sha256,https://watchline.example/onto/borSha256,datatype_property,SourceSnapshot.borSha256,Q00.1,

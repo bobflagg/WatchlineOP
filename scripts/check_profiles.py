@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_ENV = ("NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD", "NEO4J_DATABASE")
 PROPERTY_KEYS = ("concept", "type", "source", "null_policy")
 FIELD_KEYS = ("concept", "source", "type")
-VALUE_TYPE = {"string": "STRING", "integer": "INTEGER", "float": "FLOAT", "boolean": "BOOLEAN", "date": "DATE", "list of string": "LIST<STRING>"}
+VALUE_TYPE = {"string": "STRING", "integer": "INTEGER", "float": "FLOAT", "boolean": "BOOLEAN", "date": "DATE", "datetime": "ZONED DATETIME", "list of string": "LIST<STRING>"}
 
 results: list[bool] = []
 

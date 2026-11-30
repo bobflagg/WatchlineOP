@@ -605,3 +605,11 @@ Disjointness candidates for Stage 5: none new (no class is added; `Violation` al
 Groupings the question asks for ("pest complaints", "mice complaints") are one filter over the minor category and problem code, answered from the data; they are answer fields, not a hierarchy. No collection.
 
 Disjointness candidates for Stage 5: none new (no class is added; `Problem` already stays disjoint from `Building`, `TaxLot`, `Violation` and `Litigation`).
+
+## Source snapshots (cross-cutting): Stage 3, 2026-11-30
+
+**Result: no hierarchy needed.** The 11 concepts (`source-snapshot`, `source-key`, `source-table`, `data-through`, `data-through-basis`, `source-row-count`, `source-database`, `loaded-at`, `bor-run-id`, `bor-snapshot-id`, `bor-sha256`) add no `skos:broader` or `skos:narrower` link and no collection.
+
+| Concepts | Reason |
+| --- | --- |
+| `source-key`, `source-table`, `data-through`, `data-through-basis`, `source-row-count`, `source-database`, `loaded-at`, `bor-run-id`, `bor-snapshot-id`, `bor-sha256` | Attributes of a snapshot, not kinds. |

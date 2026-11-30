@@ -736,3 +736,4 @@ Concepts with no related link, left unlinked on purpose:
 - Q28: `litigation-id`, `has-litigation-case`, `case-open-date`, `case-status`, `open-judgement`, `case-penalty`: the schema declares the node, property or relationship they belong to.
 - Q27 pest extension: none. All three concepts carry related links.
 - Q15 pest extension: none. Both concepts carry related links; the order number is not linked straight to the violation node because the schema declares the property of the node.
+- Source snapshots (Q00): `source-snapshot`, `source-key`, `source-table`, `data-through`, `data-through-basis`, `source-row-count`, `source-database`, `loaded-at`, `bor-run-id`, `bor-snapshot-id`, `bor-sha256`: the schema declares the node and the properties they belong to; none is related to another concept by association.

@@ -1,0 +1,38 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix onto: <https://watchline.example/onto/> .
+@prefix s2c:  <https://w3id.org/shacl2cypher#> .
+@prefix shp:  <https://watchline.example/shapes/> .
+
+# Cross-cutting shapes for SourceSnapshot (ontology/ontology-notes.md, "Source snapshots", "Rules for Stage 6 shapes").
+# Rules that need conditions (BOR properties only on the bor_layers snapshot, no snapshot relationships, no stored cut-off elsewhere) are in
+# queries/checks/q00-snapshots.cypher.
+
+# --- Graph names ---
+onto:SourceSnapshot s2c:label "SourceSnapshot" .
+onto:sourceKey s2c:property "sourceKey" .
+onto:sourceTable s2c:property "sourceTable" .
+onto:dataThrough s2c:property "dataThrough" .
+onto:dataThroughBasis s2c:property "dataThroughBasis" .
+onto:rowCount s2c:property "rowCount" .
+onto:database s2c:property "database" .
+onto:loadedAt s2c:property "loadedAt" .
+onto:borRunId s2c:property "borRunId" .
+onto:borSnapshotId s2c:property "borSnapshotId" .
+onto:borSha256 s2c:property "borSha256" .
+
+# --- Rules ---
+shp:SourceSnapshotShape a sh:NodeShape ;
+    s2c:key "sourceKey" ;
+    sh:targetClass onto:SourceSnapshot ;
+    # R1 required properties present and typed; optional ones typed when present
+    sh:property [ sh:path onto:sourceKey ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path onto:dataThroughBasis ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path onto:database ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path onto:loadedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path onto:sourceTable ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path onto:dataThrough ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path onto:rowCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path onto:borRunId ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path onto:borSnapshotId ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path onto:borSha256 ; sh:datatype xsd:string ] .

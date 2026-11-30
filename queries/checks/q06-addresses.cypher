@@ -1,6 +1,6 @@
 // Q6 rules: masked address texts are unique within each method; no node carries two of the labels NetworkMaskedAddress, PortfolioMaskedAddress and
-// MailDropAddress; the list key is address|zip5 (zip5 empty when absent); the identity counts of portfolio masked addresses sum to 5298 (the
-// release's masked identities). Returns the violation count.
+// MailDropAddress; the list key is address|zip5 (zip5 empty when absent); every portfolio masked address counts at least one masked identity (the
+// total equals the release's, checked by scripts/load_service_addresses.py and tests/q6_3, not fixed here). Returns the violation count.
 CALL () {
   MATCH (a:NetworkMaskedAddress)
   WITH a.address AS text, count(*) AS n
@@ -20,7 +20,8 @@ CALL () {
 }
 CALL () {
   MATCH (a:PortfolioMaskedAddress)
-  RETURN CASE WHEN count(a) = 0 THEN 0 WHEN sum(a.maskedIdentities) = 5298 THEN 0 ELSE 1 END AS badIdentityTotal
+  WHERE a.maskedIdentities IS NULL OR a.maskedIdentities < 1
+  RETURN count(a) AS badIdentityTotal
 }
 CALL () {
   MATCH (a:MailDropAddress)

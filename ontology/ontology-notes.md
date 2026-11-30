@@ -1683,3 +1683,47 @@ No new disjointness: `Problem` stays disjoint from `Building`, `TaxLot`, `Violat
 - Negative case `n47`: two problem codes on one problem, flagged inconsistent.
 - OOPS! not rerun: the TBox gains two datatype properties with a domain and range, so P11 and P13 are unchanged. The user can run `make oops` to confirm.
 
+## Source snapshots (cross-cutting, Q00)
+
+### Scope
+
+Adds one class (`SourceSnapshot`) and ten datatype properties (`sourceKey`, `sourceTable`, `dataThrough`, `dataThroughBasis`, `rowCount`, `database`, `loadedAt`, `borRunId`, `borSnapshotId`, `borSha256`), following `profiles/q00.yaml` (decision 2026-11-30). No object property: a snapshot is not linked to other nodes.
+
+### Not modeled
+
+| Term | Reason |
+| --- | --- |
+| a database-wide cut-off date | Sources differ; each answer cites the snapshot of every source it used. |
+| content fingerprints | Kept in `tests/snapshot.yaml` for the test gate, not needed to answer. |
+| a link from a node to its source's snapshot | The source is known from the node's label; the answer joins by `sourceKey`. |
+
+### Axioms
+
+| Axiom | Reason |
+| --- | --- |
+| `SourceSnapshot` disjointWith `Building` | A record of a source's date is not a structure. |
+| `SourceSnapshot` disjointWith `TaxLot` | A snapshot is not a lot. |
+| `SourceSnapshot` disjointWith `Violation` | A snapshot is not something an inspector cited. |
+| `SourceSnapshot` disjointWith `Problem` | A snapshot is not something a tenant reported. |
+| `SourceSnapshot` disjointWith `Litigation` | A snapshot is not an action HPD brought. |
+| `sourceKey`, `sourceTable`, `dataThrough`, `dataThroughBasis`, `rowCount`, `database`, `loadedAt`, `borRunId`, `borSnapshotId`, `borSha256` domain `SourceSnapshot` | Each appears only on snapshots in the graph. |
+| `sourceKey`, `sourceTable`, `dataThrough`, `dataThroughBasis`, `rowCount`, `database`, `loadedAt`, `borRunId`, `borSnapshotId`, `borSha256` functional | One value per snapshot; the loader writes one per source and `sourceKey` is unique. |
+
+### Rules for Stage 6 shapes
+
+- Every `SourceSnapshot` has `sourceKey`, `dataThroughBasis`, `database` and `loadedAt`; `sourceKey` is unique.
+- `dataThrough` is a date and `rowCount` a non-negative integer when present; the BOR properties appear only on the `bor_layers` snapshot.
+- A snapshot has no relationships, and no other node stores a data-through date (it would go stale).
+
+### Answer fields
+
+| Answer field | Ontology | Note |
+| --- | --- | --- |
+| `dataThrough` | `dataThrough` | per source; absent when the source has no date column |
+| `dataThroughBasis` | `dataThroughBasis` | how it was measured |
+| `rowCount` | `rowCount` | rows in the source table |
+| `loadedAt` | `loadedAt` | the load time, not the cut-off |
+
+### Reasoner and example data
+
+- ROBOT with HermiT, as for Q1 to Q28. No ABox file: the class is disjoint with five others by declaration; a negative case is not added.

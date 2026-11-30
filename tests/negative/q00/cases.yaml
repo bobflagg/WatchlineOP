@@ -1,0 +1,16 @@
+# Same format as tests/negative/q28/cases.yaml: bad data inside a transaction that is always rolled back.
+cases:
+  - {name: snapshot without key, create: "CREATE (:SourceSnapshot {dataThroughBasis: 'x', database: 'watchline', loadedAt: datetime()})", rule: SourceSnapshotShape.sourceKey.minCount}
+  - {name: snapshot key as number, create: "CREATE (:SourceSnapshot {sourceKey: 5, dataThroughBasis: 'x', database: 'watchline', loadedAt: datetime()})", rule: SourceSnapshotShape.sourceKey.datatype}
+  - {name: snapshot without basis, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', database: 'watchline', loadedAt: datetime()})", rule: SourceSnapshotShape.dataThroughBasis.minCount}
+  - {name: snapshot without database, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', dataThroughBasis: 'x', loadedAt: datetime()})", rule: SourceSnapshotShape.database.minCount}
+  - {name: snapshot without load time, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', dataThroughBasis: 'x', database: 'watchline'})", rule: SourceSnapshotShape.loadedAt.minCount}
+  - {name: load time as text, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', dataThroughBasis: 'x', database: 'watchline', loadedAt: '2026-11-30'})", rule: SourceSnapshotShape.loadedAt.datatype}
+  - {name: data through as text, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', dataThroughBasis: 'x', database: 'watchline', loadedAt: datetime(), dataThrough: '2026-10-30'})", rule: SourceSnapshotShape.dataThrough.datatype}
+  - {name: negative row count, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', dataThroughBasis: 'x', database: 'watchline', loadedAt: datetime(), rowCount: -1})", rule: SourceSnapshotShape.rowCount.minInclusive}
+  - {name: row count as text, create: "CREATE (:SourceSnapshot {sourceKey: 'x1', dataThroughBasis: 'x', database: 'watchline', loadedAt: datetime(), rowCount: '5'})", rule: SourceSnapshotShape.rowCount.datatype}
+  - {name: duplicate source key, create: "MATCH (s:SourceSnapshot) WITH s LIMIT 1 CREATE (:SourceSnapshot {sourceKey: s.sourceKey, dataThroughBasis: 'x', database: 'watchline', loadedAt: datetime()})", error: constraint}
+  - {name: BOR run id on a table source, create: "MATCH (s:SourceSnapshot) WHERE s.sourceKey <> 'bor_layers' WITH s LIMIT 1 SET s.borRunId = 'r'", check: queries/checks/q00-snapshots.cypher}
+  - {name: snapshot with a relationship, create: "MATCH (s:SourceSnapshot), (b:Building) WITH s, b LIMIT 1 CREATE (s)-[:ABOUT]->(b)", check: queries/checks/q00-snapshots.cypher}
+  - {name: cut-off stored on a lot, create: "MATCH (l:Lot) WITH l LIMIT 1 SET l.dataThrough = date('2026-10-30')", check: queries/checks/q00-snapshots.cypher}
+  - {name: table source without a table, create: "MATCH (s:SourceSnapshot) WHERE s.sourceKey <> 'bor_layers' WITH s LIMIT 1 REMOVE s.sourceTable", check: queries/checks/q00-snapshots.cypher}
