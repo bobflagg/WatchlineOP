@@ -85,6 +85,7 @@ load: check-env ## Load Lot, Building and HAS_BUILDING, then Registration, HAS_R
 	uv run python scripts/load_landlord_labels.py
 	uv run python scripts/load_landlord_contacts.py
 	uv run python scripts/load_graph_edges.py
+	uv run python scripts/load_snapshots.py
 
 test: check-env ## Run every sub-question check in parallel (JOBS=4); K=q17 selects, FAILED=1 reruns the last failures; all must pass
 	uv run python scripts/run_tests.py -j $${JOBS:-4} $(if $(K),-k $(K)) $(if $(FAILED),--failed)
