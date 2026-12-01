@@ -1,17 +1,17 @@
 {
   "neo4j": "Neo4j Kernel 2026.04.0 enterprise",
   "shacl2cypher": "0.3.0",
-  "rules": 264,
+  "rules": 285,
   "checks": [
     {
-      "check": "all 264 rules compile in strict mode",
+      "check": "all 285 rules compile in strict mode",
       "passed": true,
       "detail": "[] []"
     },
     {
       "check": "the graph is loaded",
       "passed": true,
-      "detail": "(23464305, 23537937)"
+      "detail": "(32463161, 32518475)"
     },
     {
       "check": "graph conforms to BuildingLitigationShape.hasLitigation.class",
@@ -1184,6 +1184,36 @@
       "detail": "0 violations"
     },
     {
+      "check": "graph conforms to ProblemShape.minorCategory.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to ProblemShape.minorCategory.minCount",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to ProblemShape.minorCategory.pattern",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to ProblemShape.problemCode.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to ProblemShape.problemCode.minCount",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to ProblemShape.problemCode.pattern",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
       "check": "graph conforms to ProblemShape.problemId.datatype",
       "passed": true,
       "detail": "0 violations"
@@ -1255,6 +1285,81 @@
     },
     {
       "check": "graph conforms to RegistrationShape.registrationId.minInclusive",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.borRunId.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.borSha256.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.borSnapshotId.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.dataThrough.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.dataThroughBasis.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.dataThroughBasis.minCount",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.database.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.database.minCount",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.loadedAt.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.loadedAt.minCount",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.rowCount.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.rowCount.minInclusive",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.sourceKey.datatype",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.sourceKey.minCount",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "graph conforms to SourceSnapshotShape.sourceTable.datatype",
       "passed": true,
       "detail": "0 violations"
     },
@@ -1459,6 +1564,11 @@
       "detail": "0 violations"
     },
     {
+      "check": "graph conforms to queries/checks/q00-snapshots.cypher",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
       "check": "graph conforms to queries/checks/q16-computed-not-stored.cypher",
       "passed": true,
       "detail": "0 violations"
@@ -1530,6 +1640,56 @@
     },
     {
       "check": "tests and checks named in coverage.yaml exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: snapshot without key is flagged by SourceSnapshotShape.sourceKey.minCount",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: snapshot key as number is flagged by SourceSnapshotShape.sourceKey.datatype",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: snapshot without basis is flagged by SourceSnapshotShape.dataThroughBasis.minCount",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: snapshot without database is flagged by SourceSnapshotShape.database.minCount",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: snapshot without load time is flagged by SourceSnapshotShape.loadedAt.minCount",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: load time as text is flagged by SourceSnapshotShape.loadedAt.datatype",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: data through as text is flagged by SourceSnapshotShape.dataThrough.datatype",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: negative row count is flagged by SourceSnapshotShape.rowCount.minInclusive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: row count as text is flagged by SourceSnapshotShape.rowCount.datatype",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: duplicate source key is refused by a native constraint",
       "passed": true,
       "detail": ""
     },
@@ -2479,6 +2639,26 @@
       "detail": ""
     },
     {
+      "check": "negative: problem without minor category is flagged by ProblemShape.minorCategory.minCount",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: minor category as a number is flagged by ProblemShape.minorCategory.datatype",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: problem without problem code is flagged by ProblemShape.problemCode.minCount",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: problem code in lower case is flagged by ProblemShape.problemCode.pattern",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "check": "negative: case without id is flagged by LitigationShape.litigationId.minCount",
       "passed": true,
       "detail": ""
@@ -2565,6 +2745,26 @@
     },
     {
       "check": "negative: case link ends on a lot is flagged by BuildingLitigationShape.hasLitigation.class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: BOR run id on a table source is flagged by queries/checks/q00-snapshots.cypher",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: snapshot with a relationship is flagged by queries/checks/q00-snapshots.cypher",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: cut-off stored on a lot is flagged by queries/checks/q00-snapshots.cypher",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: table source without a table is flagged by queries/checks/q00-snapshots.cypher",
       "passed": true,
       "detail": ""
     },
@@ -3244,6 +3444,16 @@
       "detail": ""
     },
     {
+      "check": "negative: pest problem with a non-pest code is flagged by queries/checks/q27-problems.cypher",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "negative: pest kind stored on a problem is flagged by queries/checks/q27-problems.cypher",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "check": "negative: case link from a lot is flagged by queries/checks/q28-litigation.cypher",
       "passed": true,
       "detail": ""
@@ -3306,7 +3516,7 @@
     {
       "check": "seeded bad data left no trace (rolled back)",
       "passed": true,
-      "detail": "(23464305, 23537937) -> (23464305, 23537937)"
+      "detail": "(32463161, 32518475) -> (32463161, 32518475)"
     }
   ]
 }
